@@ -45,9 +45,9 @@ header{flex-wrap:wrap}.header-right{flex-wrap:wrap}#saveGame{background:#193735;
 <div id="boss" hidden>
 <div class="staffRow"><input id="announcement" maxlength="180" placeholder="Напиши объявление для всех игроков" aria-label="Объявление"><button id="publishNote">Опубликовать</button><button class="secondary" id="eraseNote">Убрать</button></div>
 <div class="staffRow"><button id="editAssets">Редактор активов ↗</button><button id="editYear">Выбор года ↗</button></div>
-<p>Модератор «bob-тестер» · <span id="assigned"></span></p>
+<p>Модератор «боб-тестер» · <span id="assigned"></span></p>
 <div class="staffRow"><input id="friendPass" autocomplete="new-password" type="password" placeholder="Новый пароль от 12 символов" aria-label="Пароль модератора"><button id="assign">Задать пароль</button><button class="secondary" id="revoke">Отключить</button></div>
-<small>Логин — bob-тестер. Передай другу отдельный пароль лично. Смена пароля завершит его сеанс.</small></div>
+<small>Логин — боб-тестер. Передай другу отдельный пароль лично. Смена пароля завершит его сеанс.</small></div>
 <div id="helper" hidden><div class="staffRow"><input id="modWord" maxlength="40" placeholder="Новое слово" aria-label="Новое слово"><button id="postWord">Добавить слово</button></div>
 <div class="staffRow"><input id="modYear" type="number" min="1990" max="2026" value="2010" aria-label="Общий год"><button id="postYear">Сменить год</button><small id="quota"></small></div></div>
 <output id="staffResult"></output></details>
@@ -385,7 +385,7 @@ async function localEntry(create){
 async function initAccount(){
  $('#localJoin').onclick=()=>localEntry(true);$('#localLogin').onclick=()=>localEntry(false);
  try{const key=sessionStorage.getItem('activePlayer');if(key?.startsWith('player:')){const record=JSON.parse(localStorage.getItem(key));if(record)localPlayer={local:true,key,nick:record.nick}}}catch{}
- if(sessionStorage.getItem('modTicket'))localPlayer={local:true,tester:true,key:'staff:tester',nick:'bob-тестер'};
+ if(sessionStorage.getItem('modTicket'))localPlayer={local:true,tester:true,key:'staff:tester',nick:'боб-тестер'};
  $('#logoutAccount').onclick=async()=>{
  if(localPlayer?.tester){staffCall('logout');sessionStorage.removeItem('modTicket')}
  if(localPlayer){localPlayer=null;sessionStorage.removeItem('activePlayer');switchGame(guestKey);applyAccountSession(null);return}
@@ -581,7 +581,7 @@ async function showStaff(){
  if(currentUser?.tester){
  const t=await staffCall('status');if(v!==staffVersion)return;
  if(!/^\d+$/.test(t))return setAccountStatus('Сеанс модератора завершён. Выйди и войди снова.');
- $('#staffTitle').textContent='Панель модератора · bob-тестер';$('#staff').hidden=$('#helper').hidden=false;waitYear(t);$('#staff').open=true
+ $('#staffTitle').textContent='Панель модератора · боб-тестер';$('#staff').hidden=$('#helper').hidden=false;waitYear(t);$('#staff').open=true
  }
 }
 async function ownerPanel(){
@@ -590,15 +590,15 @@ async function ownerPanel(){
  const t=await staffCall('who');if(v===staffVersion)$('#assigned').textContent=t
 }
 $('#modLogin').onclick=async()=>{
- if($('#accountNickname').value.trim().toLowerCase()!=='bob-тестер'||!$('#accountPassword').value)return setAccountStatus('Введи в поле ника «bob-тестер» и пароль модератора. Почта не нужна.');
+ if($('#accountNickname').value.trim().toLowerCase()!=='боб-тестер'||!$('#accountPassword').value)return setAccountStatus('Введи в поле ника «боб-тестер» и пароль модератора. Почта не нужна.');
  const token=await staffCall('login',$('#accountPassword').value);$('#accountPassword').value='';
  if(!/^[a-f0-9]{64}$/.test(token))return setAccountStatus(({disabled:'Автор ещё не включил вход.',invalid:'Проверь пароль.',wait:'Повтори через две минуты.'})[token]||token);
  if(currentUser)return;
  sessionStorage.setItem('modTicket',token);
- localPlayer={local:true,tester:true,key:'staff:tester',nick:'bob-тестер'};switchGame(guestKey+':staff:tester');applyAccountSession({user:localPlayer})
+ localPlayer={local:true,tester:true,key:'staff:tester',nick:'боб-тестер'};switchGame(guestKey+':staff:tester');applyAccountSession({user:localPlayer})
 };
 for(const [id,op] of [['assign','assign'],['revoke','remove']])$('#'+id).onclick=async()=>{
- if(!authorAllowed||!confirm(op==='assign'?'Установить новый пароль для bob-тестер?':'Отключить вход bob-тестер?'))return;
+ if(!authorAllowed||!confirm(op==='assign'?'Установить новый пароль для боб-тестер?':'Отключить вход боб-тестер?'))return;
  const t=await staffCall(op,op==='assign'?$('#friendPass').value:'');$('#friendPass').value='';$('#assigned').textContent=t
 };
 for(const op of ['word','year'])$('#'+(op==='word'?'postWord':'postYear')).onclick=async()=>{
