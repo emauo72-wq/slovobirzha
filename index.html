@@ -148,7 +148,7 @@ dialog{padding:26px;border-radius:22px;border:none;box-shadow:0 14px 80px #10245
 </form></dialog><div class="toast"  id="toast" role="status" aria-live="polite"></div>
 <dialog class="confirm-dialog" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription"><div class="dialog-mark">↻</div><div class="dialog-eyebrow">НОВАЯ ЭПОХА</div><h2 id="resetTitle">Начать с нуля?</h2><p id="resetDescription">Баланс, портфель и история сделок будут сброшены.</p><div class="dialog-actions"><button class="dialog-cancel" id="cancelReset" type="button">Остаться</button><button class="dialog-confirm" id="confirmReset" type="button">Сбросить игру</button></div></dialog>
 <dialog class="confirm-dialog phone-dialog" id="gameCallDialog" aria-labelledby="gameCallTitle"><div class="phone-ring">☎</div><div class="dialog-eyebrow" id="gameCallCaller">ИГРОВОЙ ЗВОНОК</div><h2 id="gameCallTitle">Поздравляем!</h2><p id="gameCallText"></p><div class="dialog-actions"><button class="dialog-confirm" id="closeGameCall" type="button">Принять</button></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="sdk" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script>
 const START_CASH=10000, MISSION_TARGET=20000, MISSION_REWARD=2000, ELON_GAME_NET_WORTH=400000000000, OLD_BTC_SCALE=40000, MIN_DOLLAR=1, MIN_YEAR=1990, MAX_YEAR=2026;
@@ -157,10 +157,15 @@ let offset=0;
 const marketNow=()=>Date.now()+offset;
 async function timedFetch(...args){
  const response=await fetch(...args),stamp=Date.parse(response.headers.get('date'));
- if(Number.isFinite(stamp))offset=stamp+500-Date.now();
+ if(!connectedClock&&Number.isFinite(stamp))offset=stamp+500-Date.now();
  return response
 }
-const authClient=(window.supabase&&supabaseSettings.url&&supabaseSettings.publishableKey)?window.supabase.createClient(supabaseSettings.url,supabaseSettings.publishableKey,{global:{fetch:timedFetch}}):null;
+let authClient=null;
+function connectServices(){
+ if(authClient||!window.supabase||!supabaseSettings.url||!supabaseSettings.publishableKey)return;
+ try{authClient=window.supabase.createClient(supabaseSettings.url,supabaseSettings.publishableKey,{global:{fetch:timedFetch}})}catch{return}
+ setAccountBusy(false);initAccount();startSharedClockPolling();startLeague();startPicks()
+}
 let currentUser=null,authorAllowed=false,editingAssetId=null,gameCallQueue=[];
 let SAVE_KEY='word-time-exchange-v4', GAME_SAVE_KEY='word-time-exchange-v3', BTC_SAVE_KEY='word-time-exchange-v2', LEGACY_SAVE_KEY='word-time-exchange-v1', CLOCK_KEY='word-time-exchange-clock-v2';
 const assets=[
@@ -249,7 +254,7 @@ const expandedWords=[
 const knownWordNames=new Set(assets.filter(a=>a.kind==='word').map(a=>a.name.toLocaleLowerCase('ru-RU')));
 expandedWords.forEach((name,i)=>{let key=name.toLocaleLowerCase('ru-RU');if(knownWordNames.has(key))return;knownWordNames.add(key);assets.push({id:'expanded-'+i,name,ticker:'X'+String(i+1).padStart(3,'0'),kind:'word',icon:['✦','⌘','◉','✧','⬡','⟡','✺','⌁'][i%8],start:1990+Math.floor(i*36/expandedWords.length),base:.00005,growth:.05,seed:(i*2.17)%11,blurb:'Рыночная цена зависит от оценки слова и времени.'})});
 const state={brands:{},year:1990,cash:START_CASH,holdings:{},selected:'www',filter:'all',sort:'popular',portfolioSort:'value',search:'',marketLimit:12,log:[],customAssets:[],watchlist:[],rewardClaimed:false,realizedPnL:0,milestones:{btc:false,millionaire:false,beatElon:false}};
-const initialGame=structuredClone(state),guestKey=SAVE_KEY;
+const initialGame=JSON.parse(JSON.stringify(state)),guestKey=SAVE_KEY;
 function switchGame(key){
  if(SAVE_KEY===key)return;
  let year=state.year;
@@ -257,7 +262,7 @@ function switchGame(key){
    for(let i=assets.length-1;i>=0;i--)if(assets[i].sandboxWord)assets.splice(i,1);
    priceCache.clear()
  }
- SAVE_KEY=key;Object.assign(state,structuredClone(initialGame));load();
+ SAVE_KEY=key;Object.assign(state,JSON.parse(JSON.stringify(initialGame)));load();
  state.year=year;
  $('#searchAssets').value='';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('selected',b.dataset.filter==='all'));
  gameCallQueue=[];$('#gameCallDialog').close();draw()
@@ -470,7 +475,7 @@ function drawChart(){
  function path(n){ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<=n;i++){const [x,y]=pts[i],[u,v]=pts[i-1],s=(x-u)*.3;ctx.bezierCurveTo(u+s,v,x-s,y,x,y)}}
  const grad=ctx.createLinearGradient(0,pad.t,0,h);grad.addColorStop(0,'#4276ff55');grad.addColorStop(1,'#5589ff03');
  ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([]);
- path(pts.length-1);ctx.lineTo(pts.at(-1)[0],h);ctx.lineTo(pad.l,h);ctx.fillStyle=grad;ctx.fill();
+ path(pts.length-1);ctx.lineTo(pts[pts.length-1][0],h);ctx.lineTo(pad.l,h);ctx.fillStyle=grad;ctx.fill();
  path(pts.length-1);ctx.strokeStyle='#83a5ff';ctx.lineWidth=2;ctx.stroke();
  path(end);ctx.strokeStyle='#3366f6';ctx.lineWidth=2.8;ctx.stroke();
  let pt=pts[end];ctx.beginPath();ctx.moveTo(pt[0],pt[1]);ctx.lineTo(pt[0],h);ctx.setLineDash([3,4]);ctx.strokeStyle='#3366f686';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
@@ -510,14 +515,37 @@ function resetAuthorEditor(){editingAssetId=null;$('#authorAssetName').value='';
 function editAuthorAsset(id){if(!authorAllowed)return;const asset=assets.find(a=>a.id===id);if(!asset){message('Сначала выбери карточку на рынке');return}editingAssetId=asset.id;$('#authorAssetName').value=asset.name;$('#authorAssetKind').value=asset.kind;$('#authorAssetTicker').value=asset.ticker;$('#authorAssetIcon').value=asset.icon;$('#authorAssetStart').value=asset.start;$('#authorAssetBase').value=Math.max(1,asset.base||5);$('#authorAssetBlurb').value=asset.blurb||'';$('#authorAssetHtml').value=asset.cardHtml||'';$('#authorAssetPreview').srcdoc=pageOf(asset.cardHtml||'');$('#authorEditStatus').textContent='Настраиваешь: '+asset.name;$('#addAuthorAsset').textContent='Сохранить карточку';$('#authorMaker').scrollIntoView({behavior:'smooth',block:'center'})}
 async function saveAuthorAsset(){if(!authClient||!currentUser||!authorAllowed){message('Редактировать активы может только автор');return}const name=$('#authorAssetName').value.trim().replace(/\s+/g,' '),kind=$('#authorAssetKind').value,start=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Math.floor(Number($('#authorAssetStart').value)||state.year))),base=Math.max(1,Math.min(1000000000,Number($('#authorAssetBase').value)||1)),icon=$('#authorAssetIcon').value.trim()||'✦',blurb=$('#authorAssetBlurb').value.trim().slice(0,240),cardHtml=$('#authorAssetHtml').value.slice(0,4000);let ticker=$('#authorAssetTicker').value.trim().toLocaleUpperCase('ru-RU').replace(/[^A-ZА-ЯЁ0-9]/g,'').slice(0,10);if(name.length<2){message('Название должно быть не короче двух букв');$('#authorAssetName').focus();return}if(!ticker)ticker=name.toLocaleUpperCase('ru-RU').replace(/[^A-ZА-ЯЁ0-9]/g,'').slice(0,8)||('U'+(assets.length+1));const existing=editingAssetId?assets.find(a=>a.id===editingAssetId):null;if(assets.some(a=>a.id!==(existing?.id||'')&&a.name.toLocaleLowerCase('ru-RU')===name.toLocaleLowerCase('ru-RU'))){message('Актив с таким названием уже есть');return}let hash=0;for(const ch of name)hash=(Math.imul(hash,31)+ch.codePointAt(0))>>>0;const defaultGrowth={word:.08,ai:.2,person:.1,company:.12,crypto:.24},isBuiltIn=!!existing&&!existing.ownerCreated&&!existing.sharedAuthor,id=existing?.id||'author-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),asset={...(existing||{}),id,name,ticker,kind,icon,start,base,growth:existing?.growth??defaultGrowth[kind]??.1,seed:existing?.seed??((hash%10000)/997),blurb,cardHtml,ownerCreated:!isBuiltIn,sharedAuthor:!isBuiltIn,sharedOverride:isBuiltIn};const table='author_assets',{error}=await authClient.from(table).upsert({id,asset},{onConflict:'id'});if(error){console.error(error);message('Не удалось сохранить. Проверь таблицу и RLS в Supabase.');return}const index=assets.findIndex(a=>a.id===id);if(index<0)assets.push(asset);else assets[index]=asset;priceCache.clear();state.selected=id;state.filter=asset.ownerCreated?'author':kind;state.marketLimit=12;document.querySelectorAll('.filter').forEach(button=>button.classList.toggle('selected',button.dataset.filter===state.filter));save();draw();resetAuthorEditor();message(existing?'Карточка обновлена для всех':'Новый актив опубликован для всех')}
 let sharedClockVersion=0,sharedClockReady=false,sharedClockPoll=null;
-function applySharedClock(row){const changedAt=Date.parse(row.updated_at),nextAutoAt=Date.parse(row.next_auto_at),nextRareAt=Date.parse(row.next_rare_at);if(!Number.isFinite(changedAt)||!Number.isFinite(nextAutoAt)||!Number.isFinite(nextRareAt)||!Number.isFinite(Number(row.year)))return false;if(activePick){if(changedAt<=activePick.t&&marketNow()<activePick.t+AUTO_YEAR_MS)return false;endPick()}if(sharedClockReady&&changedAt<=sharedClockVersion)return false;sharedClockVersion=changedAt;sharedClockReady=true;state.year=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(row.year)));yearClock={nextAutoAt,nextRareAt,rareIndex:Math.max(0,Number(row.rare_index)||0)};tickMarket();save();draw();checkGameMilestones();return true}
-async function loadSharedYearClock(){
- if(!authClient)return;
- const {data,error}=await authClient.from('market_clock').select('*').eq('id',1).single();
- if(error){$('#liveLabel').textContent='Нет связи';$('#autoClock').textContent='Нет связи с рынком. Повторяем подключение…';return}
- applySharedClock(data);tickMarket()
+function applySharedClock(row){const changedAt=Date.parse(row.updated_at),nextAutoAt=Date.parse(row.next_auto_at),nextRareAt=Date.parse(row.next_rare_at);if(!Number.isFinite(changedAt)||!Number.isFinite(nextAutoAt)||!Number.isFinite(nextRareAt)||!Number.isFinite(Number(row.year)))return false;if(activePick){if(changedAt<=activePick.t&&marketNow()<activePick.t+AUTO_YEAR_MS)return false;endPick()}if(sharedClockReady&&changedAt<=sharedClockVersion)return false;sharedClockVersion=changedAt;sharedClockReady=true;state.year=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(row.year)));yearClock={nextAutoAt,nextRareAt,rareIndex:Math.max(0,Number(row.rare_index)||0)};tickMarket();save();draw();if(connectedClock)checkGameMilestones();return true}
+const scheduleCache='exchange-clock-source-v1';
+const initialSchedule={year:2026,next_auto_at:'2026-12-26T17:42:41.678Z',next_rare_at:'2026-12-26T18:34:37.382Z',rare_index:23,updated_at:'2026-12-26T17:37:41.678Z'};
+let syncing=false,connectedClock=false;
+function validSchedule(row){
+ return row&&Number.isInteger(row.year)&&row.year>=MIN_YEAR&&row.year<=MAX_YEAR&&
+ [row.updated_at,row.next_auto_at,row.next_rare_at].every(x=>Number.isFinite(Date.parse(x)))&&
+ Date.parse(row.next_auto_at)<=Date.parse(row.next_rare_at)+AUTO_YEAR_MS
 }
-function startSharedClockPolling(){if(!authClient||sharedClockPoll)return;sharedClockPoll=setInterval(loadSharedYearClock,15000);loadSharedAuthorAssets();setInterval(loadSharedAuthorAssets,30000)}
+function rememberSchedule(row){try{localStorage.setItem(scheduleCache,JSON.stringify(row))}catch{}}
+async function loadSharedYearClock(){
+ if(syncing||!supabaseSettings.url)return;
+ syncing=true;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
+ try{
+ const start=Date.now();
+ const response=await fetch(supabaseSettings.url+'/rest/v1/market_clock?id=eq.1&select=*',{headers:{apikey:supabaseSettings.publishableKey},cache:'no-store',signal:controller.signal});
+ if(!response.ok)throw Error('clock');
+ const [row]=await response.json();
+ if(!validSchedule(row))throw Error('schedule');
+ const server=Date.parse(response.headers.get('date'));
+ const oldOffset=offset;
+ if(Number.isFinite(server))offset=server+500-(start+Date.now())/2;
+ if(!activePick&&Math.abs(oldOffset-offset)>2000&&Date.parse(row.updated_at)===sharedClockVersion)sharedClockReady=false;
+ connectedClock=true;
+ if(Date.parse(row.updated_at)>=sharedClockVersion)rememberSchedule(row);
+ applySharedClock(row);tickMarket()
+ }catch{connectedClock=false}
+ finally{clearTimeout(timeout);syncing=false}
+}
+function startSharedClockPolling(){if(!authClient||sharedClockPoll)return;sharedClockPoll=true;loadSharedAuthorAssets();setInterval(loadSharedAuthorAssets,30000)}
 async function applyAccountSession(session){currentUser=session?.user||null;$('#profileText').textContent=currentUser?playerName():'Войти';if(currentUser)$('#accountBox').hidden=true;refreshRank();authorAllowed=false;setYearAccess(false);showStaff();$('#accountUserId').hidden=!currentUser;$('#logoutAccount').hidden=!currentUser;$('#registerAccount').hidden=!!currentUser;$('#loginAccount').hidden=!!currentUser;$('#accountNickname').hidden=!!currentUser;$('#accountEmail').hidden=!!currentUser;$('#accountPassword').hidden=!!currentUser;$('#authorMaker').hidden=true;$('#localJoin').hidden=$('#localLogin').hidden=!!currentUser;if(!currentUser){setAccountStatus('Без почты — ник и пароль от 8 символов. Профиль хранится только в этом браузере.');await Promise.all([loadSharedAuthorAssets(),loadSharedYearClock()]);startSharedClockPolling();return}if(currentUser.local){loadSharedYearClock();startSharedClockPolling();$('#accountUserId').textContent=currentUser.nick;setAccountStatus('Локальный профиль · сохранение в этом браузере');draw();return}const nickname=currentUser.user_metadata?.nickname||'';$('#accountUserId').textContent='Ник: '+(nickname||'не задан')+(authorAllowed?' · Автор':'');setAccountStatus('Проверяю права автора…');const stamp=staffVersion;const {data,error}=await authClient.rpc('is_word_exchange_author');if(stamp!==staffVersion)return;if(error){setAccountStatus('Вход выполнен. Не удалось проверить роль.');console.error(error)}else{authorAllowed=data===true;setYearAccess(authorAllowed);if(authorAllowed)ownerPanel();$('#authorMaker').hidden=!authorAllowed;setAccountStatus(authorAllowed?'Ты вошёл как автор. Ты управляешь годом и авторскими словами для всех.':'Ты в игре. Год рынка общий для всех игроков.')}await Promise.all([loadSharedAuthorAssets(),loadSharedYearClock()]);startSharedClockPolling()}
 let localPlayer=null;
 async function localEntry(create){
@@ -634,11 +662,15 @@ function storeYearClock(){try{localStorage.setItem(CLOCK_KEY,JSON.stringify(year
 function updateAutoClock(now=Date.now()){if(!yearClock)return;
  $('#nextClock').textContent=clockTime(Math.min(yearClock.nextAutoAt,yearClock.nextRareAt)-now);
  $('#rareClock').textContent=activePick?'—':clockTime(yearClock.nextRareAt-now);
- $('#liveLabel').textContent=activePick?'Выбор bob-tester':RARE_YEARS.includes(state.year)?'Редкий год':'Текущий год';
+ $('#liveLabel').textContent=activePick?'Выбор bob-tester':!connectedClock?'Год · резервный таймер':RARE_YEARS.includes(state.year)?'Редкий год':'Текущий год';
  $('#autoClock').textContent=(activePick?'Выбор bob-tester · ':'')+'Автогод: через '+clockTime(Math.min(yearClock.nextAutoAt,yearClock.nextRareAt)-now)+(activePick?'':' · редкий год: через '+clockTime(yearClock.nextRareAt-now))}
-async function setManualYear(year){if(!authorAllowed||!authClient){message('Год вручную меняет только автор');return}const target=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(year)||MIN_YEAR)),previousYear=state.year,previousClock=yearClock?{...yearClock}:null,now=marketNow();if(!yearClock)yearClock={nextAutoAt:now+AUTO_YEAR_MS,nextRareAt:now+RARE_YEAR_MS,rareIndex:0};while(now>=yearClock.nextRareAt){const rareAt=yearClock.nextRareAt;yearClock.rareIndex++;yearClock.nextRareAt+=RARE_YEAR_MS;yearClock.nextAutoAt=rareAt+AUTO_YEAR_MS}state.year=target;yearClock.nextAutoAt=now+AUTO_YEAR_MS;const update={year:target,next_auto_at:new Date(yearClock.nextAutoAt).toISOString(),next_rare_at:new Date(yearClock.nextRareAt).toISOString(),rare_index:yearClock.rareIndex,updated_at:new Date(now).toISOString()};const {data,error}=await authClient.from('market_clock').update(update).eq('id',1).select('updated_at').maybeSingle();if(error||!data){state.year=previousYear;if(previousClock)yearClock=previousClock;draw();message('Не удалось поменять общий год. Проверь таблицу и права в Supabase.');console.error(error);return}endPick();sharedClockReady=true;sharedClockVersion=Date.parse(data.updated_at||update.updated_at);storeYearClock();save();draw();checkGameMilestones();message('Общий год для всех: '+target)}
+async function setManualYear(year){if(!authorAllowed||!authClient){message('Год вручную меняет только автор');return}const target=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(year)||MIN_YEAR)),previousYear=state.year,previousClock=yearClock?{...yearClock}:null,now=marketNow();if(!yearClock)yearClock={nextAutoAt:now+AUTO_YEAR_MS,nextRareAt:now+RARE_YEAR_MS,rareIndex:0};while(now>=yearClock.nextRareAt){const rareAt=yearClock.nextRareAt;yearClock.rareIndex++;yearClock.nextRareAt+=RARE_YEAR_MS;yearClock.nextAutoAt=rareAt+AUTO_YEAR_MS}state.year=target;yearClock.nextAutoAt=now+AUTO_YEAR_MS;const update={year:target,next_auto_at:new Date(yearClock.nextAutoAt).toISOString(),next_rare_at:new Date(yearClock.nextRareAt).toISOString(),rare_index:yearClock.rareIndex,updated_at:new Date(now).toISOString()};const {data,error}=await authClient.from('market_clock').update(update).eq('id',1).select('updated_at').maybeSingle();if(error||!data){state.year=previousYear;if(previousClock)yearClock=previousClock;draw();message('Не удалось поменять общий год. Проверь таблицу и права в Supabase.');console.error(error);return}endPick();sharedClockReady=true;sharedClockVersion=Date.parse(data.updated_at||update.updated_at);rememberSchedule(update);storeYearClock();updateAutoClock(marketNow());save();draw();checkGameMilestones();message('Общий год для всех: '+target)}
 function tickMarket(){
- if(activePick&&marketNow()>=activePick.t+AUTO_YEAR_MS){endPick();loadSharedYearClock()}
+ if(activePick&&marketNow()>=activePick.t+AUTO_YEAR_MS){
+   endPick();loadSharedYearClock();
+   let source;try{source=JSON.parse(localStorage.getItem(scheduleCache))}catch{}
+   return applySharedClock(validSchedule(source)?source:initialSchedule)
+ }
  if(!yearClock)return;
  const now=marketNow();let changed=false;
  if(now>=yearClock.nextRareAt){
@@ -650,13 +682,19 @@ function tickMarket(){
    do{state.year=state.year===MAX_YEAR?MIN_YEAR:state.year+1}while(RARE_YEARS.includes(state.year));
    yearClock.nextAutoAt+=AUTO_YEAR_MS;changed=true
  }
- if(changed){save();draw();checkGameMilestones()}
- updateAutoClock(now)
+ updateAutoClock(now);
+ if(changed){save();draw();if(connectedClock)checkGameMilestones()}
 }
 function startYearClock(){
- if(authClient){$('#liveLabel').textContent='Подключение…';$('#autoClock').textContent='Получаем общий год…';loadSharedYearClock();startSharedClockPolling();document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadSharedYearClock()})}
- else yearClock={nextAutoAt:Date.now()+AUTO_YEAR_MS,nextRareAt:Date.now()+RARE_YEAR_MS,rareIndex:0};
- setInterval(tickMarket,1000)
+ let seed=initialSchedule;
+ try{const row=JSON.parse(localStorage.getItem(scheduleCache));if(validSchedule(row))seed=row}catch{}
+ const resume=()=>{tickMarket();loadSharedYearClock()};
+ setInterval(tickMarket,1000);
+ setInterval(loadSharedYearClock,15000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
+ window.addEventListener('pageshow',resume);window.addEventListener('online',resume);
+ loadSharedYearClock();
+ applySharedClock(seed);
 }
 $('#profile').onclick=()=>{$('#accountBox').hidden=!$('#accountBox').hidden;if(!$('#accountBox').hidden)$('#accountBox').scrollIntoView({block:'nearest'})};
 let metric='worth',room=null,online=false,rankTimer,previous='',rankKey='',notice='';
@@ -668,7 +706,7 @@ function rankData(){
 function paintBoard(){
  const rows=[];
  if(online&&room)for(const [id,list] of Object.entries(room.presenceState())){
- const row=list.at(-1);
+ const row=list[list.length-1];
  if(id===rankKey||typeof row?.nick!=='string'||!['cash','worth','trades'].every(k=>Number.isFinite(row[k])&&row[k]>=0)||!Number.isSafeInteger(row.trades))continue;
  rows.push({...row,nick:row.nick.slice(0,24),id})
  }
@@ -713,13 +751,13 @@ $('#joinRank').onclick=()=>{
  previous='';refreshRank()
 };
 const presenceId=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
-if(authClient){
+function startLeague(){
  room=authClient.channel('market-league-v1',{config:{presence:{key:presenceId}}});
  room.on('presence',{event:'sync'},paintBoard).subscribe(status=>{
  online=status==='SUBSCRIBED';notice=online?'':'Нет связи';previous='';refreshRank()
  });
  setInterval(refreshRank,15000)
-}else notice='Нет связи';
+}
 
 let staffVersion=0;
 const result=t=>$('#staffResult').textContent=t;
@@ -864,7 +902,11 @@ for(let i=-8;i<=8;i++){
 }
 $('.medalWrap').onclick=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)medal.animate([{transform:'rotateY(-27deg)'},{transform:'rotateY(333deg)'}],850)};
 
-window.addEventListener('resize',drawChart);load();changeTab(location.hash.slice(1));resetAuthorEditor();draw();if(!authClient)checkGameMilestones();startYearClock();initAccount();startPicks();document.fonts.ready.then(drawChart);
+window.addEventListener('resize',drawChart);load();startYearClock();changeTab(location.hash.slice(1));resetAuthorEditor();draw();
+$('#sdk').addEventListener('load',connectServices);
+if(window.supabase)connectServices();
+if(!authClient){initAccount();notice='Нет связи';paintBoard()}
+document.fonts?.ready.then(drawChart);
 </script>
 </body>
 </html>
