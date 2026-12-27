@@ -45,11 +45,9 @@ header{flex-wrap:wrap}.header-right{flex-wrap:wrap}#saveGame{background:#193735;
 <div id="boss" hidden>
 <div class="staffRow"><input id="announcement" maxlength="180" placeholder="Напиши объявление для всех игроков" aria-label="Объявление"><button id="publishNote">Опубликовать</button><button class="secondary" id="eraseNote">Убрать</button></div>
 <div class="staffRow"><button id="editAssets">Редактор активов ↗</button><button id="editYear">Выбор года ↗</button></div>
-<p>Модератор «боб-тестер» · <span id="assigned"></span></p>
-<div class="staffRow"><input id="friendPass" autocomplete="new-password" type="password" placeholder="Новый пароль от 12 символов" aria-label="Пароль модератора"><button id="assign">Задать пароль</button><button class="secondary" id="revoke">Отключить</button></div>
-<small>Логин — боб-тестер. Передай другу отдельный пароль лично. Смена пароля завершит его сеанс.</small></div>
-<div id="helper" hidden><div class="staffRow"><input id="modWord" maxlength="40" placeholder="Новое слово" aria-label="Новое слово"><button id="postWord">Добавить слово</button></div>
-<div class="staffRow"><input id="modYear" type="number" min="1990" max="2026" value="2010" aria-label="Общий год"><button id="postYear">Сменить год</button><small id="quota"></small></div></div>
+<small>bob-tester · локальный режим без доступа к общему рынку</small></div>
+<div id="helper" hidden><small>Пробный рынок · изменения видны только в этом браузере</small><div class="staffRow"><input id="modWord" maxlength="40" placeholder="Новое слово" aria-label="Новое слово"><button id="postWord">Добавить слово</button></div>
+<div class="staffRow"><input id="modYear" type="number" min="1990" max="2026" value="2010" aria-label="Локальный год"><button id="postYear">Сменить год</button><small id="quota"></small></div></div>
 <output id="staffResult"></output></details>
 <div class="tickerbar"><span class="ticker-live"><i></i> РЫНОК В ДВИЖЕНИИ</span><div class="ticker-track" id="tickerTrack"></div><span class="ticker-year" id="tickerYear">1990</span></div>
   <div class="topgrid"><section class="hero">
@@ -218,8 +216,18 @@ const state={brands:{},year:1990,cash:START_CASH,holdings:{},selected:'www',filt
 const initialGame=structuredClone(state),guestKey=SAVE_KEY;
 function switchGame(key){
  if(SAVE_KEY===key)return;
- const year=state.year;
- SAVE_KEY=key;Object.assign(state,structuredClone(initialGame));load();state.year=year;
+ let year=state.year;
+ if(SAVE_KEY===guestKey+':staff:tester'){
+   for(let i=assets.length-1;i>=0;i--)if(assets[i].sandboxWord)assets.splice(i,1);
+   priceCache.clear();sharedClockVersion=0;sharedClockReady=false;
+   yearClock={nextAutoAt:Date.now()+AUTO_YEAR_MS,nextRareAt:Date.now()+RARE_YEAR_MS,rareIndex:0};
+   year=null
+ }
+ SAVE_KEY=key;Object.assign(state,structuredClone(initialGame));load();
+ if(key===guestKey+':staff:tester'){
+   yearClock=state.testClock||{nextAutoAt:Date.now()+AUTO_YEAR_MS,nextRareAt:Date.now()+RARE_YEAR_MS,rareIndex:0};
+   state.testClock=yearClock;sharedClockReady=true;
+ }else if(year!==null)state.year=year;
  $('#searchAssets').value='';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('selected',b.dataset.filter==='all'));
  gameCallQueue=[];$('#gameCallDialog').close();draw()
 }
@@ -354,8 +362,9 @@ function resetAuthorEditor(){editingAssetId=null;$('#authorAssetName').value='';
 function editAuthorAsset(id){if(!authorAllowed)return;const asset=assets.find(a=>a.id===id);if(!asset){message('Сначала выбери карточку на рынке');return}editingAssetId=asset.id;$('#authorAssetName').value=asset.name;$('#authorAssetKind').value=asset.kind;$('#authorAssetTicker').value=asset.ticker;$('#authorAssetIcon').value=asset.icon;$('#authorAssetStart').value=asset.start;$('#authorAssetBase').value=Math.max(1,asset.base||5);$('#authorAssetBlurb').value=asset.blurb||'';$('#authorAssetHtml').value=asset.cardHtml||'';$('#authorAssetPreview').srcdoc=pageOf(asset.cardHtml||'');$('#authorEditStatus').textContent='Настраиваешь: '+asset.name;$('#addAuthorAsset').textContent='Сохранить карточку';$('#authorMaker').scrollIntoView({behavior:'smooth',block:'center'})}
 async function saveAuthorAsset(){if(!authClient||!currentUser||!authorAllowed){message('Редактировать активы может только автор');return}const name=$('#authorAssetName').value.trim().replace(/\s+/g,' '),kind=$('#authorAssetKind').value,start=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Math.floor(Number($('#authorAssetStart').value)||state.year))),base=Math.max(1,Math.min(1000000000,Number($('#authorAssetBase').value)||1)),icon=$('#authorAssetIcon').value.trim()||'✦',blurb=$('#authorAssetBlurb').value.trim().slice(0,240),cardHtml=$('#authorAssetHtml').value.slice(0,4000);let ticker=$('#authorAssetTicker').value.trim().toLocaleUpperCase('ru-RU').replace(/[^A-ZА-ЯЁ0-9]/g,'').slice(0,10);if(name.length<2){message('Название должно быть не короче двух букв');$('#authorAssetName').focus();return}if(!ticker)ticker=name.toLocaleUpperCase('ru-RU').replace(/[^A-ZА-ЯЁ0-9]/g,'').slice(0,8)||('U'+(assets.length+1));const existing=editingAssetId?assets.find(a=>a.id===editingAssetId):null;if(assets.some(a=>a.id!==(existing?.id||'')&&a.name.toLocaleLowerCase('ru-RU')===name.toLocaleLowerCase('ru-RU'))){message('Актив с таким названием уже есть');return}let hash=0;for(const ch of name)hash=(Math.imul(hash,31)+ch.codePointAt(0))>>>0;const defaultGrowth={word:.08,ai:.2,person:.1,company:.12,crypto:.24},isBuiltIn=!!existing&&!existing.ownerCreated&&!existing.sharedAuthor,id=existing?.id||'author-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),asset={...(existing||{}),id,name,ticker,kind,icon,start,base,growth:existing?.growth??defaultGrowth[kind]??.1,seed:existing?.seed??((hash%10000)/997),blurb,cardHtml,ownerCreated:!isBuiltIn,sharedAuthor:!isBuiltIn,sharedOverride:isBuiltIn};const table='author_assets',{error}=await authClient.from(table).upsert({id,asset},{onConflict:'id'});if(error){console.error(error);message('Не удалось сохранить. Проверь таблицу и RLS в Supabase.');return}const index=assets.findIndex(a=>a.id===id);if(index<0)assets.push(asset);else assets[index]=asset;priceCache.clear();state.selected=id;state.filter=asset.ownerCreated?'author':kind;state.marketLimit=12;document.querySelectorAll('.filter').forEach(button=>button.classList.toggle('selected',button.dataset.filter===state.filter));save();draw();resetAuthorEditor();message(existing?'Карточка обновлена для всех':'Новый актив опубликован для всех')}
 let sharedClockVersion=0,sharedClockReady=false,sharedClockPoll=null;
-function applySharedClock(row){const changedAt=Date.parse(row.updated_at),nextAutoAt=Date.parse(row.next_auto_at),nextRareAt=Date.parse(row.next_rare_at);if(!Number.isFinite(changedAt)||!Number.isFinite(nextAutoAt)||!Number.isFinite(nextRareAt)||!Number.isFinite(Number(row.year)))return false;if(sharedClockReady&&changedAt<=sharedClockVersion)return false;sharedClockVersion=changedAt;sharedClockReady=true;state.year=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(row.year)));yearClock={nextAutoAt,nextRareAt,rareIndex:Math.max(0,Number(row.rare_index)||0)};tickMarket();save();draw();checkGameMilestones();return true}
+function applySharedClock(row){if(localPlayer?.tester)return false;const changedAt=Date.parse(row.updated_at),nextAutoAt=Date.parse(row.next_auto_at),nextRareAt=Date.parse(row.next_rare_at);if(!Number.isFinite(changedAt)||!Number.isFinite(nextAutoAt)||!Number.isFinite(nextRareAt)||!Number.isFinite(Number(row.year)))return false;if(sharedClockReady&&changedAt<=sharedClockVersion)return false;sharedClockVersion=changedAt;sharedClockReady=true;state.year=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(row.year)));yearClock={nextAutoAt,nextRareAt,rareIndex:Math.max(0,Number(row.rare_index)||0)};tickMarket();save();draw();checkGameMilestones();return true}
 async function loadSharedYearClock(){
+ if(localPlayer?.tester)return;
  if(!authClient)return;
  const {data,error}=await authClient.from('market_clock').select('*').eq('id',1).single();
  if(error){$('#autoClock').textContent='Нет связи с рынком. Повторяем подключение…';return}
@@ -367,7 +376,7 @@ let localPlayer=null;
 async function localEntry(create){
  const nick=$('#accountNickname').value.trim(),password=$('#accountPassword').value;
  if(!/^[А-Яа-яЁёA-Za-z0-9_-]{2,24}$/.test(nick)||password.length<8)return setAccountStatus('Введи ник из 2–24 букв, цифр, _ или дефиса и пароль от 8 символов.');
- const key='player:'+nick.toLowerCase();
+ if(nick.toLowerCase()==='bob-tester')return setAccountStatus('Ник занят модератором');const key='player:'+nick.toLowerCase();
  try{
    const record=JSON.parse(localStorage.getItem(key)||'null');
    if(create&&record)return setAccountStatus('Ник занят на этом устройстве. Нажми «Войти по нику».');
@@ -383,11 +392,11 @@ async function localEntry(create){
  }catch{setAccountStatus('Не удалось открыть профиль. Разреши хранение данных сайта в браузере.')}
 }
 async function initAccount(){
- $('#localJoin').onclick=()=>localEntry(true);$('#localLogin').onclick=()=>localEntry(false);
+ $('#localJoin').onclick=()=>localEntry(true);$('#localLogin').onclick=()=>$('#accountNickname').value.trim().toLowerCase()==='bob-tester'?$('#modLogin').click():localEntry(false);
  try{const key=sessionStorage.getItem('activePlayer');if(key?.startsWith('player:')){const record=JSON.parse(localStorage.getItem(key));if(record)localPlayer={local:true,key,nick:record.nick}}}catch{}
- if(sessionStorage.getItem('modTicket'))localPlayer={local:true,tester:true,key:'staff:tester',nick:'боб-тестер'};
+ if(sessionStorage.getItem('bobLocalSession'))localPlayer={local:true,tester:true,key:'staff:tester',nick:'bob-tester'};
  $('#logoutAccount').onclick=async()=>{
- if(localPlayer?.tester){staffCall('logout');sessionStorage.removeItem('modTicket')}
+ if(localPlayer?.tester){sessionStorage.removeItem('bobLocalSession')}
  if(localPlayer){localPlayer=null;sessionStorage.removeItem('activePlayer');switchGame(guestKey);applyAccountSession(null);return}
  const {error}=await authClient.auth.signOut({scope:'local'});if(error)setAccountStatus(error.message)
  };
@@ -397,7 +406,7 @@ async function initAccount(){
  let serial=0;
  function sessionChanged(session){
    const version=++serial;
-   setTimeout(()=>{if(version===serial){again.hidden=true;pass.value='';if(session){sessionStorage.removeItem('modTicket');localPlayer=null;sessionStorage.removeItem('activePlayer')}let slot=session?.user?.id?guestKey+':user:'+session.user.id:localPlayer?guestKey+':'+localPlayer.key:guestKey;
+   setTimeout(()=>{if(version===serial){again.hidden=true;pass.value='';if(session){sessionStorage.removeItem('bobLocalSession');localPlayer=null;sessionStorage.removeItem('activePlayer')}let slot=session?.user?.id?guestKey+':user:'+session.user.id:localPlayer?guestKey+':'+localPlayer.key:guestKey;
  if(session?.user?.id&&!localStorage.getItem(guestKey+':migrated')){
  if(!localStorage.getItem(slot)&&localStorage.getItem(guestKey))localStorage.setItem(slot,localStorage.getItem(guestKey));
  localStorage.setItem(guestKey+':migrated','1')}
@@ -473,7 +482,7 @@ let yearClock=null;
 function randomYearDelay(){return AUTO_YEAR_MS}
 function clockTime(ms){let total=Math.max(0,Math.ceil(ms/1000)),minutes=Math.floor(total/60),seconds=total%60;return String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')}
 function storeYearClock(){try{localStorage.setItem(CLOCK_KEY,JSON.stringify(yearClock))}catch(e){}}
-function updateAutoClock(now=Date.now()){if(!yearClock)return;$('#autoClock').textContent='Автогод: через '+clockTime(Math.min(yearClock.nextAutoAt,yearClock.nextRareAt)-now)+' · редкий год: через '+clockTime(yearClock.nextRareAt-now)}
+function updateAutoClock(now=Date.now()){if(!yearClock)return;$('#autoClock').textContent=(localPlayer?.tester?'Локальный год · ':'')+'Автогод: через '+clockTime(Math.min(yearClock.nextAutoAt,yearClock.nextRareAt)-now)+' · редкий год: через '+clockTime(yearClock.nextRareAt-now)}
 async function setManualYear(year){if(!authorAllowed||!authClient){message('Год вручную меняет только автор');return}const target=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(year)||MIN_YEAR)),previousYear=state.year,previousClock=yearClock?{...yearClock}:null,now=marketNow();if(!yearClock)yearClock={nextAutoAt:now+AUTO_YEAR_MS,nextRareAt:now+RARE_YEAR_MS,rareIndex:0};while(now>=yearClock.nextRareAt){const rareAt=yearClock.nextRareAt;yearClock.rareIndex++;yearClock.nextRareAt+=RARE_YEAR_MS;yearClock.nextAutoAt=rareAt+AUTO_YEAR_MS}state.year=target;yearClock.nextAutoAt=now+AUTO_YEAR_MS;const update={year:target,next_auto_at:new Date(yearClock.nextAutoAt).toISOString(),next_rare_at:new Date(yearClock.nextRareAt).toISOString(),rare_index:yearClock.rareIndex,updated_at:new Date(now).toISOString()};const {data,error}=await authClient.from('market_clock').update(update).eq('id',1).select('updated_at').maybeSingle();if(error||!data){state.year=previousYear;if(previousClock)yearClock=previousClock;draw();message('Не удалось поменять общий год. Проверь таблицу и права в Supabase.');console.error(error);return}sharedClockReady=true;sharedClockVersion=Date.parse(data.updated_at||update.updated_at);storeYearClock();save();draw();checkGameMilestones();message('Общий год для всех: '+target)}
 function tickMarket(){
  if(!yearClock)return;
@@ -524,7 +533,7 @@ function paintBoard(){
  if(!rows.length){const cell=table.insertRow().insertCell();cell.colSpan=4;cell.style.cssText='white-space:normal;text-align:center;padding:24px 6px;color:#a1a7c0';cell.textContent=online?'Пока никто не участвует. Займи первое место!':'Ждём подключения к рейтингу…'}
  $('#rankNote').textContent=rankKey?(mine>=0?'Твоё место — '+(mine+1)+' · ':'')+'Сделки за игру':currentUser?'Другие увидят ник, деньги, капитал и число сделок.':'Войди, чтобы участвовать. Активность — число сделок.';
  $('#joinRank').textContent=rankKey?'Скрыть себя':currentUser?'Участвовать':'Войти';
- $('#joinRank').disabled=!!currentUser&&!online&&!rankKey
+ $('#joinRank').disabled=!!currentUser?.tester||!!currentUser&&!online&&!rankKey
 }
 function refreshRank(){
  const key=currentUser?('league:'+ (currentUser.local?currentUser.key:currentUser.id)):'';
@@ -560,13 +569,13 @@ if(authClient){
 
 let staffVersion=0,availableAt=0;
 const result=t=>$('#staffResult').textContent=t;
-async function staffCall(op,val=''){
- try{
- const {data,error}=await authClient.rpc('exchange_staff',{op,val,passkey:sessionStorage.getItem('modTicket')||''});
- if(!error)return data
- }catch{}
- return 'Нет связи с панелью. Проверь подключение moderator.sql в Supabase.'
+async function checkTester(password){
+ const enc=new TextEncoder();
+ const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+ const hash=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('eb99ac5254d756b44ddf389df838bfb5'),iterations:600000,hash:'SHA-256'},key,256);
+ return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')==='817769a0529570550f12c0a6bc14d6cf91be795a383d46d0a8813e0f22f579b1'
 }
+function secondsLeft(){return Math.max(0,Math.ceil((Number(localStorage.getItem('testerNextYear'))-Date.now())/1000))}
 function timer(){
  const left=Math.max(0,Math.ceil((availableAt-Date.now())/1000));
  $('#postYear').disabled=left>0;
@@ -577,38 +586,42 @@ function waitYear(sec){availableAt=Date.now()+Number(sec)*1000;timer()}
 async function showStaff(){
  const v=++staffVersion;
  $('#staff').hidden=$('#boss').hidden=$('#helper').hidden=true;
- $('#modLogin').hidden=!!currentUser;$('#friendPass').value='';result('');
+ $('#modLogin').hidden=!!currentUser;result('');
  if(currentUser?.tester){
- const t=await staffCall('status');if(v!==staffVersion)return;
- if(!/^\d+$/.test(t))return setAccountStatus('Сеанс модератора завершён. Выйди и войди снова.');
- $('#staffTitle').textContent='Панель модератора · боб-тестер';$('#staff').hidden=$('#helper').hidden=false;waitYear(t);$('#staff').open=true
+ const t=secondsLeft();
+ $('#staffTitle').textContent='Панель модератора · bob-tester';$('#staff').hidden=$('#helper').hidden=false;waitYear(t);$('#staff').open=true
  }
 }
 async function ownerPanel(){
  const v=staffVersion;
  $('#staffTitle').textContent='Панель администратора';$('#staff').hidden=$('#boss').hidden=false;
- const t=await staffCall('who');if(v===staffVersion)$('#assigned').textContent=t
 }
 $('#modLogin').onclick=async()=>{
- if($('#accountNickname').value.trim().toLowerCase()!=='боб-тестер'||!$('#accountPassword').value)return setAccountStatus('Введи в поле ника «боб-тестер» и пароль модератора. Почта не нужна.');
- const token=await staffCall('login',$('#accountPassword').value);$('#accountPassword').value='';
- if(!/^[a-f0-9]{64}$/.test(token))return setAccountStatus(({disabled:'Автор ещё не включил вход.',invalid:'Проверь пароль.',wait:'Повтори через две минуты.'})[token]||token);
+ if($('#accountNickname').value.trim().toLowerCase()!=='bob-tester'||!$('#accountPassword').value)return setAccountStatus('Введи в поле ника «bob-tester» и пароль модератора. Почта не нужна.');
+ const password=$('#accountPassword').value;$('#accountPassword').value='';
+ if(!await checkTester(password))return setAccountStatus('Неверный пароль модератора');
+ const token='local';
  if(currentUser)return;
- sessionStorage.setItem('modTicket',token);
- localPlayer={local:true,tester:true,key:'staff:tester',nick:'боб-тестер'};switchGame(guestKey+':staff:tester');applyAccountSession({user:localPlayer})
+ sessionStorage.setItem('bobLocalSession',token);
+ localPlayer={local:true,tester:true,key:'staff:tester',nick:'bob-tester'};switchGame(guestKey+':staff:tester');applyAccountSession({user:localPlayer})
 };
-for(const [id,op] of [['assign','assign'],['revoke','remove']])$('#'+id).onclick=async()=>{
- if(!authorAllowed||!confirm(op==='assign'?'Установить новый пароль для боб-тестер?':'Отключить вход боб-тестер?'))return;
- const t=await staffCall(op,op==='assign'?$('#friendPass').value:'');$('#friendPass').value='';$('#assigned').textContent=t
+$('#postWord').onclick=()=>{
+ if(!currentUser?.tester)return;
+ const name=$('#modWord').value.trim();
+ if(!/^[A-Za-zА-Яа-яЁё0-9][A-Za-zА-Яа-яЁё0-9 _-]{1,39}$/.test(name))return result('Введи от 2 до 40 букв или цифр');
+ if(assets.some(a=>a.name.toLowerCase()===name.toLowerCase()))return result('Такое слово уже есть');
+ const a={id:'test-'+crypto.randomUUID(),name,kind:'word',ticker:name.toUpperCase().slice(0,8),icon:'✦',start:1990,base:5,growth:.08,seed:Math.random()*10,blurb:'Пробный рынок',ownerCreated:true,sandboxWord:true};
+ assets.push(a);state.customAssets.push(a);state.selected=a.id;state.filter='all';state.search=name;$('#searchAssets').value=name;
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('selected',b.dataset.filter==='all'));
+ $('#modWord').value='';priceCache.clear();draw();result(save()?'Добавлено локально · '+name:'Не удалось сохранить')
 };
-for(const op of ['word','year'])$('#'+(op==='word'?'postWord':'postYear')).onclick=async()=>{
- const input=$(op==='word'?'#modWord':'#modYear'),val=input.value.trim();
- if(op==='word'&&assets.some(a=>a.name.toLowerCase()===val.toLowerCase()))return result('Такое слово уже есть');
- const t=await staffCall(op,val);
- if(/^\d+$/.test(t)){waitYear(t);return result('Дождись конца отсчёта')}
- if(t!=='ok')return result(['disabled','invalid'].includes(t)?'Вход отключён или сеанс закончился':t);
- if(op==='year'){waitYear(120);await loadSharedYearClock();result('Общий год изменён на '+val)}
- else{input.value='';await loadSharedAuthorAssets();result('Слово добавлено · '+val)}
+$('#postYear').onclick=()=>{
+ if(!currentUser?.tester)return;
+ if(secondsLeft())return waitYear(secondsLeft());
+ const y=Number($('#modYear').value);
+ if(!Number.isInteger(y)||y<1990||y>2026)return result('Год от 1990 до 2026');
+ localStorage.setItem('testerNextYear',String(Date.now()+120000));waitYear(120);
+ state.year=y;yearClock.nextAutoAt=marketNow()+AUTO_YEAR_MS;state.testClock=yearClock;draw();result(save()?'Локальный год · '+y:'Не удалось сохранить')
 };
 function showMarketNotice(t){$('#noticeBody').textContent=t;$('#notice').hidden=!t}
 async function broadcast(t){
