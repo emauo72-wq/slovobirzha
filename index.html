@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Um+f6ZsipkNMH8c92d3MebBPAetUKA2b/sEk4jQ8qNo=' 'sha256-mCeFB4JDdF/RQAEygFF2ih4IzREcuIdjzjP8lx5YkxU='; script-src-attr 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://gwirikqykhwtalftfrxk.supabase.co wss://gwirikqykhwtalftfrxk.supabase.co; frame-src 'self' about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Um+f6ZsipkNMH8c92d3MebBPAetUKA2b/sEk4jQ8qNo=' 'sha256-oDQ/0Cea1/IsWK7vD8JxhqWIvvtZPLmYkTroPpZ1KI8='; script-src-attr 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://gwirikqykhwtalftfrxk.supabase.co wss://gwirikqykhwtalftfrxk.supabase.co; frame-src 'self' about:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111729">
 <title>Словобиржа — машина времени</title>
@@ -468,6 +468,53 @@ dialog small{font-size:13px}
 @media(max-width:490px){.bets fieldset .betColors button{font-size:12px}.wheelFrame{max-width:205px}}
 @media(min-width:591px) and (max-width:920px){.pages:has(#casino:not([hidden])){min-height:min(700px,70dvh)}}
 
+@media(min-width:591px) and (max-width:725px){
+ .filters{justify-content:space-between;gap:4px;padding-inline:12px}
+ .filters .filter .ico{display:none}
+ .filters .filter[data-filter=watch] .ico{display:block}
+ .filters .filter{padding:8px 7px}
+}
+@media(min-width:381px) and (max-width:590px){
+ #toggleCoin{height:30px}
+ .hero:has(#adminOpen:not([hidden])) #toggleCoin span{display:none}
+ .hero:has(#adminOpen:not([hidden])) #toggleCoin svg{display:inline}
+}
+
+/* Рынок текущего года */
+.columns,.asset{grid-template-columns:24px minmax(133px,1.5fr) minmax(102px,1fr) minmax(85px,.9fr) minmax(68px,.7fr) 88px}
+.assetCategory,.assetQty{font-size:13px;font-weight:560}
+.assetCategory{color:#c4d2ec}
+.assetQty{color:#adbfdf;overflow-wrap:anywhere}
+.asset .peek,.summaryRow .peek{padding:7px 0;letter-spacing:0;font-size:14px;min-height:36px}
+.asset .peek[aria-pressed=true],.summaryRow .peek[aria-pressed=true]{color:white}
+.asset .peek[aria-pressed=false] span,.summaryRow .peek[aria-pressed=false] span{letter-spacing:1.5px}
+#assetYear{background:#263653;color:#bcd3ff;border-radius:8px;font-size:13px;font-weight:650;padding:4px 10px}
+#chartPanel .panel-head{padding-bottom:15px}
+#assetCopy{margin:12px 22px 14px;line-height:1.55;font-size:14px;color:#b7c6e0;overflow-wrap:anywhere}
+.summaryRow{display:flex;align-items:center;justify-content:space-between;margin:0 22px;gap:12px;min-height:39px;border-top:1px solid var(--edge);color:var(--muted)}
+.summaryRow b{color:var(--ink)}
+#assetCurrent{min-width:0}
+#chartActions:not(:empty){padding:12px 22px 1px}
+#chartActions button{min-width:0;padding:10px 6px}
+#tickerTrack{margin-top:0}
+.savedHelp{padding:0 22px 10px;line-height:1.55;font-size:14px;color:#a9bad6}
+.ticker-item{grid-template-columns:auto minmax(0,1fr) auto;gap:11px}
+.ticker-item .badge{height:33px;width:33px;font-size:18px}
+.ticker-item .badge .pixel{height:25px;width:25px}
+.ticker-item b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.walletLine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;border-radius:13px;background:#1a3241;border:1px solid #2a4957;padding:12px 14px;color:#bcd8e4;font-size:13px}
+.walletLine strong{font-size:20px;letter-spacing:-.02em;color:#71edbf;overflow-wrap:anywhere;line-height:1.3}
+#spinResult.up{color:var(--green)}#spinResult.down,#casinoLow{color:var(--red)}
+#casinoLow{margin:0;font-size:13px}
+#spinResult{font-size:14px;font-weight:630}
+.bets{gap:15px}
+@media(max-width:1260px){.columns,.asset{grid-template-columns:22px minmax(118px,1.5fr) minmax(85px,1fr) minmax(77px,.85fr) minmax(57px,.66fr) 78px}}
+@media(max-width:1080px){.columns,.asset{grid-template-columns:22px minmax(100px,1.45fr) minmax(86px,1fr) minmax(72px,.8fr) 74px}.assetQty,.columns span:nth-child(5){display:none}.assetCategory{font-size:12px}}
+@media(min-width:761px) and (max-width:920px){.columns,.asset{grid-template-columns:22px minmax(112px,1.45fr) minmax(96px,1fr) minmax(78px,.85fr) minmax(62px,.65fr) 80px}.assetQty,.columns span:nth-child(5){display:block}}
+@media(max-width:760px){.columns,.asset{grid-template-columns:20px minmax(110px,1.45fr) minmax(87px,1fr) minmax(72px,.82fr) 74px}.asset .peek{font-size:13px}#assetCopy,.summaryRow{margin-inline:14px}#chartActions:not(:empty){padding-inline:14px}.bets{gap:12px}.walletLine{padding:9px 13px}.walletLine strong{font-size:17px}}
+@media(max-width:590px){.columns,.asset{grid-template-columns:18px minmax(0,1.35fr) minmax(80px,1fr) 64px}.asset{grid-template-rows:auto;min-height:65px}.asset .peek,.asset>*{grid-row:1;align-self:center}.asset .peek{grid-column:3;font-size:12px;min-height:41px;gap:4px;padding-block:6px}.assetCategory{display:none}.assetQty{display:none}.columns span:nth-child(4),.columns span:nth-child(5){display:none}}
+@media(max-width:380px){.columns,.asset{grid-template-columns:16px minmax(0,1.2fr) minmax(72px,1fr) 56px}.asset .peek{font-size:11.5px}}
+
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="i-market" d="M3 19V9m6 10V4m6 15v-7m6 7V7"/><path id="i-bag" d="M9 7V5q0-2 2-2h2q2 0 2 2v2M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2Zm-2 5q9 5 18 0m-9 2v2"/><path id="i-cup" d="M6 4h12v5a6 6 0 0 1-12 0ZM6 6H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v6m-4 0h8"/><path id="i-time" d="M3 4v5h5m-5 0a9 9 0 1 1 0 6m9-8v5l3 2"/><path id="i-help" d="M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0ZM9.4 9a2.7 2.7 0 1 1 4 2.4q-1.4.7-1.4 2.5m0 3v.1"/><path id="i-save" d="M4 3h12l5 5v11q0 2-2 2H5q-2 0-2-2V5q0-2 1-2ZM8 3v6h7V3M7 21v-8h10v8"/><path id="i-arrow" d="m6 9 6 6 6-6"/><path id="i-search" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/><path id="i-sort" d="M8 20V4L4 8m12-4v16l4-4M8 4l4 4m4 12-4-4"/><path id="i-star" d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/><path id="i-clock" d="M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0ZM12 7v5l3 2"/><path id="i-gem" d="M6 4h12l4 6-10 11L2 10Zm-4 6h20m-10 11L8 10l3-6m1 17 4-11-3-6"/><path id="i-close" d="M6 6l12 12M6 18 18 6"/><path id="i-all" d="M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z"/><path id="i-word" d="M4 19 10 5h1l6 14M6 15h9m1-7h5m-2.5-2.5v5"/><path id="i-crypto" d="M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0ZM10 8v8M9 8h4a2 2 0 0 1 0 4h-3 3a2 2 0 0 1 0 4H9m2-9V6m2 1V6m-2 11v1m2-1v1"/><path id="i-ai" d="M12 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9ZM19 2v5m-2.5-2.5h5"/><path id="i-company" d="M4 21V4h11v17M2 21h20m-7-12h5v12M8 8h3m-3 4h3m-3 4h3"/><path id="i-author" d="m3 21 5-1L21 7l-4-4L4 16ZM14 6l4 4"/><path id="i-chart" d="M3 17 10 10l4 4 7-9m-6 0h6v6"/><path id="i-person" d="M8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0ZM4 21a8 7 0 0 1 16 0"/><path id="i-gear" d="M4 7h8m4 0h4M4 17h3m5 0h8M12 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0M8 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/><path id="i-eye" d="M2 12Q12 -3 22 12Q12 27 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"/>
@@ -548,27 +595,28 @@ dialog small{font-size:13px}
     <div class="recent" id="recent" aria-label="Последние результаты"></div>
    </div>
    <div class="bets">
-    <div class="chipBalance"><span class="chip"></span><strong id="chips"></strong> фишек</div>
+    <div class="walletLine"><span>Баланс биржи</span><strong id="casinoCash"></strong></div>
     <fieldset><legend>Выбери цвет</legend><div class="betColors">
       <button data-color="red" aria-pressed="true"><i></i>Красный<small>×2</small></button>
       <button data-color="black" aria-pressed="false"><i></i>Чёрный<small>×2</small></button>
       <button data-color="zero" aria-pressed="false"><i></i>Зеро<small>×12</small></button>
     </div></fieldset>
-    <fieldset><legend>Ставка в фишках</legend><div class="stakes"><button data-bet="10" aria-pressed="true">10</button><button data-bet="25" aria-pressed="false">25</button><button data-bet="50" aria-pressed="false">50</button><button data-bet="100" aria-pressed="false">100</button></div></fieldset>
+    <fieldset><legend>Ставка в игровых долларах</legend><div class="stakes"><button data-bet="10" aria-pressed="true">$10</button><button data-bet="25" aria-pressed="false">$25</button><button data-bet="50" aria-pressed="false">$50</button><button data-bet="100" aria-pressed="false">$100</button></div></fieldset>
     <div class="betInfo"><span id="odds"></span><b id="payout"></b></div>
-    <button id="spin">Крутить рулетку</button>
-    <p id="spinResult" role="status">Выбери цвет и поставь фишки.</p>
+    <p id="casinoLow" hidden>Для ставки нужно хотя бы $10. Можно продать активы в портфеле.</p>
+    <button id="spin">Крутить за $10</button>
+    <p id="spinResult" role="status">Выбери цвет и сумму ставки.</p>
    </div>
  </div>
- <div class="ruleLine">Фишки бесплатные. Их нельзя купить, вывести или обменять на игровые доллары. Результаты не влияют на рейтинг.</div>
+ <div class="ruleLine">Ставка списывается с баланса биржи. При выигрыше выплата возвращается на тот же баланс. Деньги игровые, без пополнения и вывода.</div>
 </section>
 
 <section class="panel page" id="marketPanel">
 <div class="panel-head"><h2>Рынок <small id="marketCount"></small></h2>
 <div class="market-tools"><label class="searchbox"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="searchAssets" type="search" placeholder="Найти актив" aria-label="Поиск по рынку"></label>
-<label class="sort-label" title="Сортировка"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sort"/></svg><span id="sortTitle" aria-hidden="true">Популярные</span><select id="sortMarket" aria-label="Сортировка"><option value="popular">Популярные</option><option value="year">По году</option><option value="price">Сначала дорогие</option><option value="change">По росту</option><option value="name">А–Я</option></select></label></div></div>
+<label class="sort-label" title="Сортировка"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sort"/></svg><span id="sortTitle" aria-hidden="true">Популярные</span><select id="sortMarket" aria-label="Сортировка"><option value="popular">Популярные</option><option value="year">По году</option><option value="price">Сначала дорогие</option><option value="name">А–Я</option></select></label></div></div>
 <div class="filters"><button class="filter selected" data-filter="all" title="Все"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-all"/></svg>Все</button><button class="filter " data-filter="word" title="Слова"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-word"/></svg>Слова</button><button class="filter " data-filter="crypto" title="Крипто"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-crypto"/></svg>Крипто</button><button class="filter " data-filter="company" title="Компании"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-company"/></svg>Компании</button><button class="filter " data-filter="ai" title="ИИ"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ai"/></svg>ИИ</button><button class="filter " data-filter="person" title="Имена"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-person"/></svg>Имена</button><button class="filter " data-filter="author" title="Авторские"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-author"/></svg>Авторские</button><button class="filter " data-filter="watch" title="Избранное"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>Избранное</button></div>
-<div class="columns"><span></span><span>Актив</span><button id="togglePrices" aria-pressed="false" title="Показать текущие цены"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-blind"/></svg>Цена</button><span>За год</span><span>Динамика</span><span></span></div>
+<div class="columns"><span></span><span>Актив</span><button id="togglePrices" aria-pressed="false" title="Показать текущие цены"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-blind"/></svg>Цена</button><span>Категория</span><span>У меня</span><span></span></div>
 <div id="assets"></div></section>
       <section class="panel page" hidden id="portfolioPanel"><div class="panel-head"><div><h3>Мой портфель</h3><p>Стоимость активов в текущем году</p></div><label class="portfolio-sort-label">Сначала <select id="portfolioSort" aria-label="Сортировка портфеля"><option value="value">дорогие</option><option value="pnl">прибыльные</option><option value="name">по имени</option></select></label></div><div class="portfolio" id="portfolio"></div></section>
 <section class="panel league page" hidden id="league" aria-label="Рейтинг игроков онлайн">
@@ -584,14 +632,16 @@ dialog small{font-size:13px}
  <div><h3>Впервые на бирже?</h3><p>Разберись за три шага</p></div>
  <button id="startLearn">Начать</button>
 </section>
-<section class="panel" id="chartPanel"><div class="panel-head"><h3>Динамика цены</h3><button class="chart-mark" id="peekChart"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eye"/></svg> Будущее</button></div>
-<div id="chartAsset"><span id="chartLogo"></span><div><strong id="chartTitle"></strong><small id="chartKind"></small></div><div class="chartPrice"><button id="chartPrice" aria-label="Посмотреть прогноз цены"></button><small id="chartDelta"></small></div></div>
-<div class="chart-wrap"><canvas id="chart" aria-label="График игровой цены. Стрелки переключают годы, Enter открывает прогноз." tabindex="0"></canvas></div>
-<div class="chart-info"><span id="chartStart"></span><b id="chartReadout"></b><span id="chartEnd"></span></div>
+<section class="panel" id="chartPanel">
+<div class="panel-head"><h3>Об активе</h3><span id="assetYear"></span></div>
+<div id="chartAsset"><span id="chartLogo"></span><div><strong id="chartTitle"></strong><small id="chartKind"></small></div></div>
+<p id="assetCopy"></p>
+<div class="summaryRow">Цена сейчас <span id="assetCurrent"></span></div>
+<div class="summaryRow">В портфеле <b id="assetQty"></b></div>
 <iframe id="assetHtmlDisplay" title="Витрина" sandbox="" hidden></iframe>
 <div id="chartActions"></div></section>
 <section class="panel mission"><div class="questHead"><img class="pixel" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAuUlEQVR42u1UwQ2AIAx0GAdwBZ/GRZzNHfy5k09MlCNnbRHURGNscokUuYP2oCj+eGV0ZevOIJncTb1zY7UC3zJ4zn8fiizkYxV2FEiYiIV9nv+PimD3Q1MvABHGEhDg8XMC8phcIqupVolUkUAom6c1mButrDEFtDLsXCVcY63J8j4fPZaL3gmrRJzf9EbMJZUIjoBzMN4QeXBerskWABmDrXyLgHkXcgVUm6bgqAdXXtFTr+of34kZWU/H7yaT1Y0AAAAASUVORK5CYII="><div><h3>Задание инвестора</h3><div id="missionTitle"></div></div></div><div class="meterRow"><div class="mission-meter"><div id="missionFill"></div></div><b id="missionProgress"></b></div><small id="missionNote"></small><button id="claimReward" disabled>Награда</button></section>
-<section class="panel movers"><div class="panel-head"><h3>В движении</h3><b id="tickerYear"></b></div><div id="tickerTrack"></div></section>
+<section class="panel movers"><div class="panel-head"><h3>Избранное</h3><b id="tickerYear"></b></div><div id="tickerTrack"></div></section>
 </aside>
 </main>
 <footer><span>Словобиржа · Игровые доллары без вывода</span><button id="moveFoot">Перенос игры</button><button id="footerHelp">Как играть</button></footer></div>
@@ -605,31 +655,18 @@ dialog small{font-size:13px}
 <dialog id="casinoRules" aria-labelledby="rulesTitle">
  <button class="close" aria-label="Закрыть"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
  <h2 id="rulesTitle">Как играть в рулетку</h2>
- <p>Выбери цвет и от 10 до 100 фишек. Нажми «Крутить рулетку». Сектор под указателем определит результат.</p>
+ <p>Выбери цвет и сумму от $10 до $100. Нажми «Крутить». Результат определит сектор под стрелкой.</p>
  <div class="oddsRow"><b>Красный или чёрный</b><span>6 из 13 · ×2</span></div>
  <div class="oddsRow"><b>Зеро</b><span>1 из 13 · ×12</span></div>
- <p>Множитель включает ставку. Поставишь 10 на красный и угадаешь — получишь 20, прибыль 10. Если выпадет другой цвет, потеряешь 10.</p>
- <p>Каждый раунд независим. Если останется меньше 10 фишек, можно бесплатно начать заново. Деньги биржи здесь не участвуют.</p>
+ <p>Выплата включает ставку. Поставишь $10 на красный и угадаешь — получишь $20, прибыль $10. Если выпадет другой цвет, потеряешь $10.</p>
+ <p>Все ставки и выплаты идут через общий баланс биржи. Результат сохраняется в истории. Деньги игровые, вывести их нельзя.</p>
  <button class="full" id="gotRules">Понятно</button>
-</dialog>
-<dialog id="future" aria-labelledby="futureTitle">
- <button class="close" aria-label="Скрыть цены"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
- <div class="orderName"><span id="futureLogo"></span><div><h2 id="futureTitle"></h2><small id="futureTag"></small></div></div>
- <div class="comparison">
-  <div><small id="todayLabel"></small><b id="todayPrice"></b></div>
-  <div><small id="thenLabel"></small><b id="thenPrice"></b></div>
- </div>
- <div id="forecastChange" aria-live="polite"></div>
- <label class="chosenYear">Сравнить с годом <select id="futureYear"></select></label>
- <div id="futureShortcuts"></div>
- <p id="futureNote"></p>
- <div class="dialog-actions"><button class="secondary" id="hideFuture">Скрыть</button><button id="openDeal">К сделке</button></div>
 </dialog>
 <dialog id="transfer" aria-labelledby="moveTitle">
  <button class="close" aria-label="Закрыть"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
  <h2 id="moveTitle">Перенос игры</h2>
  <p>На старом сайте войди в свой профиль и скачай сохранение. На новом открой нужный профиль, затем загрузи файл здесь.</p>
- <p>В файле будут игровые деньги, активы, витрины, история и фишки. Вход и права автора не переносятся.</p>
+ <p>В файле будут игровые деньги, активы, витрины и история. Вход и права автора не переносятся.</p>
  <button id="exportGame" class="full">Скачать сохранение</button>
  <button id="importGame" class="secondary full">Выбрать сохранение</button>
  <input id="saveFile" type="file" accept=".json,application/json" hidden>
@@ -640,7 +677,7 @@ dialog small{font-size:13px}
 <dialog id="era" aria-labelledby="headline"><button class="close" aria-label="Закрыть"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button><h2 id="headline"></h2><p id="yearNote"></p></dialog>
 <dialog id="order" aria-labelledby="orderTitle"><button class="close" aria-label="Закрыть"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
 <div class="orderName"><span id="orderLogo"></span><div><h2 id="orderTitle"></h2><small id="orderType"></small></div></div><p id="orderInfo"></p>
-<div id="mobilePlot"></div><button id="orderPeek" class="secondary full"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-eye"/></svg>Цена в другом году</button>
+
 <div class="tabs"><button id="buyMode">Покупка</button><button id="sellMode">Продажа</button></div>
 <div class="orderLine">Цена за единицу <b id="unitPrice"></b></div><div class="orderLine">У тебя <b id="inventory"></b></div>
 <div class="qtyLine"><button id="less" aria-label="Уменьшить">−</button><input id="units" aria-label="Количество" type="number" min="1" value="1"><button id="more" aria-label="Увеличить">+</button><button id="maxQty">MAX</button></div>
@@ -654,7 +691,7 @@ dialog small{font-size:13px}
 <iframe sandbox="" id="demo" title="Витрина"></iframe>
 <div class="dialog-actions"><button type="button" class="dialog-cancel" id="backBrand">Закрыть</button><button class="dialog-confirm">Сохранить</button></div>
 </form></dialog><div class="toast"  id="toast" role="status" aria-live="polite"></div>
-<dialog class="confirm-dialog" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription"><div class="dialog-mark">↻</div><div class="dialog-eyebrow">НОВАЯ ЭПОХА</div><h2 id="resetTitle">Начать с нуля?</h2><p id="resetDescription">Баланс, портфель, фишки и история этого профиля будут сброшены.</p><div class="dialog-actions"><button class="dialog-cancel" id="cancelReset" type="button">Остаться</button><button class="dialog-confirm" id="confirmReset" type="button">Сбросить игру</button></div></dialog>
+<dialog class="confirm-dialog" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription"><div class="dialog-mark">↻</div><div class="dialog-eyebrow">НОВАЯ ЭПОХА</div><h2 id="resetTitle">Начать с нуля?</h2><p id="resetDescription">Баланс, портфель и история этого профиля будут сброшены.</p><div class="dialog-actions"><button class="dialog-cancel" id="cancelReset" type="button">Остаться</button><button class="dialog-confirm" id="confirmReset" type="button">Сбросить игру</button></div></dialog>
 <dialog class="confirm-dialog phone-dialog" id="gameCallDialog" aria-labelledby="gameCallTitle"><div class="phone-ring">☎</div><div class="dialog-eyebrow" id="gameCallCaller">ИГРОВОЙ ЗВОНОК</div><h2 id="gameCallTitle">Поздравляем!</h2><p id="gameCallText"></p><div class="dialog-actions"><button class="dialog-confirm" id="closeGameCall" type="button">Принять</button></div></dialog>
 
 <noscript>Включи JavaScript для запуска игры.</noscript>
@@ -774,7 +811,7 @@ const extraWords=[
  'Геймер','Киберспорт','Квест','Песочница','Прыжок','Питомец','Артефакт','Сокровище','Реликвия','Кристалл','Изумруд','Метеорит','Комета','Созвездие','Туманность','Энергия','Магнит','Гравитация','Тренд','Фандом',
  'Флекс','Челлендж','Буст','Бустер','Лутбокс','Рейд','Гильдия','Прокачка','Суперсила','Невидимость','Эликсир','Заклинание','Дракон','Феникс','Аэрокрафт','Скорость','Портативность','Цифровизация','Криптография','Космолёт'
 ];
-extraWords.forEach((name,i)=>assets.push({id:'word-'+i,name,ticker:'W'+String(i+1).padStart(2,'0'),kind:'word',icon:['✦','⌘','⟡','⌁','⬡','✧','◉','⟡'][i%8],start:1990+Math.floor(i*35/extraWords.length),base:15+(i*17)%47,growth:.035+(i%11)*.009,seed:(i*1.73)%9,blurb:'Слово на игровом рынке будущего.'}));
+extraWords.forEach((name,i)=>assets.push({id:'word-'+i,name,ticker:'W'+String(i+1).padStart(2,'0'),kind:'word',icon:['✦','⌘','⟡','⌁','⬡','✧','◉','⟡'][i%8],start:1990+Math.floor(i*35/extraWords.length),base:15+(i*17)%47,growth:.035+(i%11)*.009,seed:(i*1.73)%9,blurb:'Слово на бирже.'}));
 const expandedWords=[
  'Молекула','Атом','Электрон','Нейтрон','Протон','Клетка','Геном','Эволюция','Лаборатория','Формула','Теория','Физика','Химия','Биология','Эксперимент','Телескоп','Микроскоп','Спектр','Радиоволна','Катализатор','Синтез','Нанотехнология','Бионика','Робототехника','Нейрон','Нейроимплант','Квантовый компьютер','Экзопланета','Сверхпроводник','Антиматерия','Генетика','Вакцина','Экология','Климат','Атмосфера','Метеорология','Геология','Археология','Палеонтология','Ископаемое',
  'Вулкан','Гейзер','Ледник','Водопад','Пустыня','Саванна','Тундра','Тайга','Джунгли','Пещера','Каньон','Остров','Полуостров','Архипелаг','Мыс','Долина','Ущелье','Риф','Лагуна','Прилив','Отлив','Цунами','Молния','Гроза','Радуга','Северное сияние','Затмение','Рассвет','Закат','Сумерки','Туман','Роса','Снежинка','Лавина','Мороз','Метель','Пыльца','Семя','Росток','Корень','Листва','Крона','Бамбук','Кактус','Орхидея','Лаванда','Подсолнух','Папоротник','Мох','Грибница','Кораллы','Планктон','Дельфин','Кит','Осьминог','Медуза','Черепаха','Пингвин','Сова','Лиса','Енот','Выдра','Барсук','Рысь','Бизон','Лама','Альпака','Капибара','Хамелеон','Геккон','Аксолотль','Колибри','Светлячок','Бабочка','Стрекоза','Шмель','Саламандра','Снежный барс','Белый медведь','Красная панда',
@@ -786,7 +823,7 @@ const expandedWords=[
 const knownWordNames=new Set(assets.filter(a=>a.kind==='word').map(a=>a.name.toLocaleLowerCase('ru-RU')));
 expandedWords.forEach((name,i)=>{let key=name.toLocaleLowerCase('ru-RU');if(knownWordNames.has(key))return;knownWordNames.add(key);assets.push({id:'expanded-'+i,name,ticker:'X'+String(i+1).padStart(3,'0'),kind:'word',icon:['✦','⌘','◉','✧','⬡','⟡','✺','⌁'][i%8],start:1990+Math.floor(i*36/expandedWords.length),base:.00005,growth:.05,seed:(i*2.17)%11,blurb:'Рыночная цена зависит от оценки слова и времени.'})});
 // Сохранения и общие карточки проходят через один ограниченный формат.
-const freshArcade=()=>({chips:1000,results:[],last:''})
+const freshArcade=()=>({results:[],last:''})
 const safeId=x=>typeof x==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$/.test(x)&&!Object.hasOwn(Object.prototype,x)
 const isMap=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
 const trimText=(x,max=80)=>typeof x==='string'?x.slice(0,max):''
@@ -820,14 +857,13 @@ function validGame(obj,fromFile=false){
  }
  for(const k of Object.keys(resultGame.milestones))resultGame.milestones[k]=obj.milestones?.[k]===true
  if(Array.isArray(obj.customAssets))resultGame.customAssets=obj.customAssets.slice(0,500).map(a=>cleanCard(a,a?.id,true)).filter(a=>a&&/^(custom|test)-/.test(a.id))
- if(isMap(obj.arcade)&&Number.isSafeInteger(obj.arcade.chips)&&obj.arcade.chips>=0&&obj.arcade.chips<=1e9){
-  resultGame.arcade.chips=obj.arcade.chips
-  resultGame.arcade.last=trimText(obj.arcade.last,90)
+ if(isMap(obj.arcade)){
+  resultGame.arcade.last=Object.hasOwn(obj.arcade,'chips')?'':trimText(obj.arcade.last,90)
   if(Array.isArray(obj.arcade.results))resultGame.arcade.results=obj.arcade.results.filter(n=>Number.isInteger(n)&&n>=0&&n<=12).slice(0,8)
  }
  resultGame.rewardClaimed=obj.rewardClaimed===true
  resultGame.selected=safeId(obj.selected)?obj.selected:'www'
- resultGame.sort=['popular','year','price','change','name'].includes(obj.sort)?obj.sort:'popular'
+ resultGame.sort=['popular','year','price','name'].includes(obj.sort)?obj.sort:'popular'
  resultGame.sortChosen=!!obj.sortChosen
  resultGame.portfolioSort=['value','pnl','name'].includes(obj.portfolioSort)?obj.portfolioSort:'value'
  resultGame.marketLimit=Number.isSafeInteger(obj.marketLimit)?Math.max(12,Math.min(4000,obj.marketLimit)):12
@@ -848,8 +884,8 @@ function switchGame(key){
  if(SAVE_KEY===key)return;
  let year=state.year;
  removeLocalCards()
- for(const id of ['order','future','brand','transfer','resetDialog'])$('#'+id).close()
- showPrices=false;visibilityButton()
+ for(const id of ['order','brand','transfer','resetDialog'])$('#'+id).close()
+ clearPrices()
  SAVE_KEY=key;Object.assign(state,JSON.parse(JSON.stringify(initialGame)));load();
  state.year=year;stopSpin();
  $('#searchAssets').value='';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('selected',b.dataset.filter==='all'));
@@ -878,7 +914,7 @@ function localWordEvaluation(name,year=1990){
  let detail=`Длина ${Math.round(lengthScore)}/22 · звучание ${Math.round(pronounceScore)}/15 · ${theme?`тема ${theme.label}`:'без тренд-бонуса'}`;
  return {score,reason,detail,basePrice:roundMoney((3000+score*120)/2500),growth:.025+score/100*.07,seed:(hash%10000)/997};
 }
-function price(a,y){
+function price(a,y){if(y!==state.year)return 0;
  if(!a||y<a.start)return 0;let key=a.id+'@'+y;if(priceCache.has(key))return priceCache.get(key);
  let profile=a.kind==='word'?localWordEvaluation(a.name,a.start):null,value=profile&&!a.sharedAuthor&&!a.sharedOverride?profile.basePrice:a.base,growth=profile?profile.growth:a.growth,seed=profile?profile.seed:a.seed;
  for(let yr=a.start+1;yr<=y;yr++){
@@ -894,7 +930,7 @@ function price(a,y){
  }
  let result=Math.max(MIN_DOLLAR,roundMoney(value));priceCache.set(key,result);return result;
 }
-function pct(a){if(state.year<=a.start)return 0;const now=price(a,state.year),old=price(a,state.year-1);return old?((now-old)/old)*100:0}
+
 function fmtChange(x){return (x>=0?'+':'')+x.toFixed(1)+'%'}
 function available(a){return state.year>=a.start}
 const glyph=i=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-'+i+'"/></svg>';
@@ -917,21 +953,16 @@ function digits(y){
  [...String(y)].forEach((n,o)=>maps[n].split(' ').forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='1')cells+='M'+(o*6+i)+' '+j+'h1v1h-1Z'})));
  $('#yearArt').innerHTML='<svg viewBox="0 0 23 7" width="230" height="70" style="width:auto" shape-rendering="crispEdges"><path fill="#fff" d="'+cells+'"/></svg>';
 }
-function sparkline(a){
- if(!available(a))return '<div class="sparkline future"></div>';
- const vals=[];for(let i=Math.max(a.start,state.year-12);i<=state.year;i++)vals.push(price(a,i));
- const lo=Math.min(...vals),hi=Math.max(...vals),range=hi-lo;
- let d=range?vals.map((v,i)=>(i?'L':'M')+(100*i/(vals.length-1)).toFixed(2)+' '+(26-(v-lo)/range*22).toFixed(1)).join(' '):'M0 15H100';
- return '<div class="sparkline '+(pct(a)<0?'down':'up')+'"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+' V30H0Z" fill="currentColor" opacity=".07"/><path d="'+d+'" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>'
-}
+
 function rowOf(a){
- const id=escapeHtml(a.id),ok=available(a),change=pct(a),owned=state.holdings[a.id]?.qty||0,watched=state.watchlist.includes(a.id),name=escapeHtml(look(a).name);
+ const id=escapeHtml(a.id),ok=available(a),owned=state.holdings[a.id]?.qty||0,watched=state.watchlist.includes(a.id),name=escapeHtml(look(a).name);
  return '<article class="asset '+(a.id===state.selected?'active':'')+'" data-id="'+id+'">'+
  '<button class="watch '+(watched?'watched':'')+'" data-watch="'+id+'" aria-pressed="'+watched+'" aria-label="Избранное · '+name+'">'+glyph('star')+'</button>'+
  '<button class="asset-name" title="'+name+' · '+(kindNames[a.kind]||'Актив')+'">'+badge(a)+'<span><b>'+name+'</b><small>'+escapeHtml(a.ticker)+(owned?' · '+owned+' шт.':'')+'</small></span></button>'+
  priceControl(a)+
- (ok?'<span class="change '+(change<0?'down':'up')+'">'+glyph('chart')+fmtChange(change)+'</span>':'<span class="future">с '+a.start+'</span>')+
- sparkline(a)+'<button class="buy" data-open="'+id+'" '+(!ok?'disabled':'')+'>'+(ok?'Купить':'с '+a.start)+'</button></article>'
+ '<span class="assetCategory">'+escapeHtml(kindNames[a.kind]||'Актив')+'</span>'+
+ '<span class="assetQty">'+(owned?owned.toLocaleString('ru')+' шт.':'—')+'</span>'+
+ '<button class="buy" data-open="'+id+'" '+(!ok?'disabled':'')+'>'+(ok?'Купить':'Закрыто')+'</button></article>'
 }
 function fillList(visible){
  $('#marketCount').textContent=visible.length.toLocaleString('ru');
@@ -946,15 +977,13 @@ function openOrder(id,how='buy'){
  $('#orderTitle').textContent=look(a).name;
  $('#orderLogo').innerHTML=badge(a);
  const rating=a.kind==='word'?localWordEvaluation(a.name,state.year):null;
- $('#orderType').textContent=(kindNames[a.kind]||'Актив')+' · '+a.ticker+' · с '+a.start;
+ $('#orderType').textContent=(kindNames[a.kind]||'Актив')+' · '+a.ticker+(available(a)?' · с '+a.start:' · вне рынка');
  $('#orderInfo').textContent=(look(a).blurb||'')+(rating?' Оценка '+rating.score+'/100 · '+rating.reason:'');
  $('#editCompany').hidden=!controlsCompany(a);
- if(innerWidth<=920){$('#mobilePlot').append($('.chart-wrap'),$('.chart-info'))}
- modal.showModal();quote();drawChart()
+
+ modal.showModal();quote();drawAsset()
 }
-$('#order').addEventListener('close',()=>{
- if($('#mobilePlot').children.length){$('#assetHtmlDisplay').before($('.chart-wrap'),$('.chart-info'));drawChart()}
-});
+
 function quote(){
  if(orderYear!==state.year){$('#execute').disabled=true;$('#order').close();message('Год сменился. Проверь новую цену перед сделкой.');return}
  const a=assets.find(a=>a.id===orderId);if(!a){$('#order').close();return}
@@ -962,12 +991,12 @@ function quote(){
  const qty=Number($('#units').value),valid=Number.isSafeInteger(qty)&&qty>=1&&qty<=cap;
  const gross=valid?p*qty:0,fee=feeFor(gross),total=buy?gross+fee:Math.max(0,gross-fee);
  $('#units').max=Math.max(1,cap);$('#buyMode').setAttribute('aria-pressed',buy);$('#sellMode').setAttribute('aria-pressed',!buy);
- $('#unitPrice').textContent=p?fmt(p)+' · '+state.year:'с '+a.start;
+ $('#unitPrice').textContent=p?fmt(p)+' · '+state.year:'Нет торгов';
  $('#inventory').textContent=owned+' шт. · '+fmt(state.cash);
  $('#orderTotal').textContent=valid?fmt(total):'—';$('#orderFee').textContent=valid?fmt(fee):'—';
  $('#less').disabled=qty<=1;$('#more').disabled=qty>=cap;
  $('#maxQty').disabled=!(buy?maxBuyQuantity(p):owned);
- const reason=!p?'Доступно с '+a.start:!buy&&!owned?'Нет актива в портфеле':!valid?'Количество от 1 до '+cap:buy&&roundMoney(total)>state.cash?'Недостаточно средств':'';
+ const reason=!p?'Нет торгов в этом году':!buy&&!owned?'Нет актива в портфеле':!valid?'Количество от 1 до '+cap:buy&&roundMoney(total)>state.cash?'Недостаточно средств':'';
  $('#execute').disabled=!!reason;$('#execute').className=mode;
  $('#execute').textContent=reason||((buy?'Купить':'Продать')+' · '+qty+' шт.')
 }
@@ -976,14 +1005,15 @@ $('#less').onclick=()=>{$('#units').stepDown();quote()};
 $('#more').onclick=()=>{$('#units').stepUp();quote()};
 $('#maxQty').onclick=()=>{$('#units').value=mode==='buy'?maxBuyQuantity(price(assets.find(a=>a.id===orderId),state.year)):state.holdings[orderId]?.qty||1;quote()};
 for(const op of ['buy','sell'])$('#'+op+'Mode').onclick=()=>{mode=op;$('#units').value=1;quote()};
-$('#execute').onclick=()=>{quote();if($('#execute').disabled)return;$('#order').close();trade(orderId,mode,$('#units').value)};
+$('#execute').onclick=()=>{tickMarket();if(!$('#order').open||receiveFromTab())return;quote();if($('#execute').disabled)return;$('#order').close();trade(orderId,mode,$('#units').value)};
 $('#editCompany').onclick=()=>{$('#order').close();manage(orderId)};
 function changeTab(tab){
  if(!['marketPanel','league','portfolioPanel','historyPanel','casino'].includes(tab))tab='marketPanel';
  document.body.classList.toggle('casinoMode',tab==='casino');if(tab==='casino')drawCasino();document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==tab);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+ if(rolling&&tab!=='casino'){stopSpin();draw();checkGameMilestones()}
  if(tab==='portfolioPanel')$('#portfolioPanel h3').textContent='Мой портфель';
- drawChart()
+ drawAsset()
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
  history.replaceState(null,'','#'+b.dataset.tab);changeTab(b.dataset.tab);
@@ -1029,74 +1059,24 @@ $('#brandForm').onsubmit=e=>{
 };
 function draw(){
  deskSort();
- if($('#future').open&&peekBase!==state.year){$('#future').close();message('Год сменился. Открой прогноз ещё раз.')}
- if(!assets.some(a=>a.id===state.selected))state.selected='www'
- if(!$('#order').open&&state.selected==='www'&&!available(assets.find(a=>a.id==='www')))state.selected=assets.find(available)?.id||'www'
+ if(visibilityYear!==state.year)clearPrices()
+ if(!assets.some(a=>a.id===state.selected&&(available(a)||authorAllowed)))state.selected=assets.find(available)?.id||'www'
  drawCasino()
  digits(state.year);$('#yearOut').textContent=state.year;$('#yearSlider').value=state.year;$('#missionTitle').textContent=`Доведи состояние до ${fmt(MISSION_TARGET)}`;
- let scenes={1990:['До первого скачка','Пока рынок только просыпается. Смотри, что появляется раньше других.'],1995:['Интернет соединяет мир','Новые цифровые идеи только начинают набирать силу.'],2000:['Пузырь лопнул','Технологический рынок резко просел. Паника или шанс купить дешевле?'],2008:['Большой спад','Рынок штормит. Риск выше, зато хорошие активы дешевле.'],2009:['Рождается Bitcoin','На рынке появляется первая большая криптомонета.'],2015:['Умные контракты','Новый этап цифровых активов и приложений.'],2017:['Криптобум','Крипторынок рванул вверх — не забывай, что за взлётом бывает спад.'],2018:['Коррекция рынка','После громкого бума цены резко остыли.'],2020:['Всё ускоряется','Мемы, токены и нейросети выходят на сцену.'],2022:['Медвежий год','Рынок падает. Терпение иногда важнее скорости.'],2026:['Будущее уже здесь','Финишная точка путешествия — сравни свой портфель!']};let scene=scenes[state.year]|| (state.year<2009?['Рынок растёт','Ищи слова, которые могут стать популярными.']:['Новая эпоха','Цены меняются — проверь портфель перед прыжком.']);$('#headline').textContent=scene[0];$('#yearNote').textContent=scene[1];
+ let scenes={1990:['Начало торгов','Первые активы доступны для торговли.'],1995:['Интернет соединяет мир','Новые цифровые идеи только начинают набирать силу.'],2000:['Пузырь лопнул','Технологический рынок резко просел. Паника или шанс купить дешевле?'],2008:['Большой спад','Рынок штормит. Риск выше, зато хорошие активы дешевле.'],2009:['Рождается Bitcoin','На рынке появляется первая большая криптомонета.'],2015:['Умные контракты','Новый этап цифровых активов и приложений.'],2017:['Криптобум','Крипторынок рванул вверх — не забывай, что за взлётом бывает спад.'],2018:['Коррекция рынка','После громкого бума цены резко остыли.'],2020:['Всё ускоряется','Мемы, токены и нейросети выходят на сцену.'],2022:['Медвежий год','Рынок падает. Терпение иногда важнее скорости.'],2026:['2026 год','Финишная точка путешествия — сравни свой портфель!']};let scene=scenes[state.year]|| (state.year<2009?['Рынок растёт','Ищи слова, которые могут стать популярными.']:['Новая эпоха','Цены меняются — проверь портфель перед прыжком.']);$('#headline').textContent=scene[0];$('#yearNote').textContent=scene[1];
  document.querySelectorAll('.jump').forEach(b=>b.classList.toggle('active',+b.dataset.year===state.year));
- let visible=assets.filter(a=>(state.filter==='all'||state.filter==='watch'||state.filter==='author'||a.kind===state.filter)&&(state.filter!=='watch'||state.watchlist.includes(a.id))&&(state.filter!=='author'||a.ownerCreated)&&(!state.search||a.name.toLowerCase().includes(state.search)||a.ticker.toLowerCase().includes(state.search)));if(state.sort==='popular'){
+ let visible=assets.filter(a=>(available(a)||authorAllowed&&state.filter==='author')&&(state.filter==='all'||state.filter==='watch'||state.filter==='author'||a.kind===state.filter)&&(state.filter!=='watch'||state.watchlist.includes(a.id))&&(state.filter!=='author'||a.ownerCreated&&!a.localOnly&&!a.sandboxWord)&&(!state.search||a.name.toLowerCase().includes(state.search)||a.ticker.toLowerCase().includes(state.search)));if(state.sort==='popular'){
  const score=a=> (available(a)?0:10000)+(favs.includes(a.id)?favs.indexOf(a.id):80+a.start);
  visible.sort((a,b)=>score(a)-score(b))
- }else if(state.sort==='price')visible.sort((a,b)=>price(b,state.year)-price(a,state.year));else if(state.sort==='change')visible.sort((a,b)=>pct(b)-pct(a));else if(state.sort==='name')visible.sort((a,b)=>a.name.localeCompare(b.name));else visible.sort((a,b)=>a.start-b.start||a.name.localeCompare(b.name));fillList(visible);
+ }else if(state.sort==='price')visible.sort((a,b)=>price(b,state.year)-price(a,state.year));else if(state.sort==='name')visible.sort((a,b)=>a.name.localeCompare(b.name));else visible.sort((a,b)=>a.start-b.start||a.name.localeCompare(b.name));fillList(visible);
  if(visible.length>state.marketLimit)$('#assets').insertAdjacentHTML('beforeend',`<button id="showMoreAssets" class="market-more">Показать ещё · ${Math.min(12,visible.length-state.marketLimit)} из ${visible.length-state.marketLimit}</button>`);
  let worth=Object.entries(state.holdings).reduce((sum,[id,h])=>sum+price(assets.find(a=>a.id===id),state.year)*h.qty,0),total=state.cash+worth,profit=total-START_CASH,profitPct=profit/START_CASH*100;$('#cash').textContent=fmt(state.cash)+'';$('#portfolioValue').textContent=fmt(worth)+'';$('#holdingCount').textContent=Object.values(state.holdings).reduce((s,h)=>s+h.qty,0)+' ед.';$('#netWorth').textContent=fmt(total)+'';$('#profit').textContent=(profit>=0?'+':'')+fmt(profit)+'';$('#profit').className=profit>=0?'gain':'down';$('#realizedText').textContent=`${fmtChange(profitPct)} за игру · закрытые сделки ${state.realizedPnL>=0?'+':''}${fmt(state.realizedPnL)}`;
  let missionPct=Math.min(100,Math.floor(total/MISSION_TARGET*100));$('#missionProgress').textContent=missionPct+'%';$('#missionFill').style.width=missionPct+'%';$('#missionNote').textContent=state.rewardClaimed?'Награда получена — можно продолжать торговать!':total>=MISSION_TARGET?'Цель выполнена! Забирай награду.':'Следи за ценами и продавай активы с прибылью.';$('#claimReward').disabled=total<MISSION_TARGET||state.rewardClaimed;$('#claimReward').textContent=state.rewardClaimed?'Награда получена':`Награда +${fmt(MISSION_REWARD)}`;
- autoStyle();$('#tickerYear').textContent=state.year;let movers=assets.filter(a=>available(a)).sort((a,b)=>Math.abs(pct(b))-Math.abs(pct(a))).slice(0,6);$('#tickerTrack').innerHTML=movers.map(a=>`<button class="ticker-item" data-open="${escapeHtml(a.id)}"><b>${escapeHtml(a.ticker)}</b> <em>${showPrices?fmt(price(a,state.year)):'••••'}</em><i class="${pct(a)>=0?'up':'down'}">${fmtChange(pct(a))}</i></button>`).join('');
- let owned=Object.entries(state.holdings).filter(([id,h])=>h.qty>0&&assets.some(a=>a.id===id));if(state.portfolioSort==='pnl')owned.sort(([idA,hA],[idB,hB])=>(price(assets.find(a=>a.id===idB),state.year)-hB.avg)*hB.qty-(price(assets.find(a=>a.id===idA),state.year)-hA.avg)*hA.qty);else if(state.portfolioSort==='name')owned.sort(([idA],[idB])=>assets.find(a=>a.id===idA).name.localeCompare(assets.find(a=>a.id===idB).name));else owned.sort(([idA,hA],[idB,hB])=>price(assets.find(a=>a.id===idB),state.year)*hB.qty-price(assets.find(a=>a.id===idA),state.year)*hA.qty);$('#portfolio').innerHTML=owned.length?owned.map(([id,h])=>{let a=assets.find(x=>x.id===id),p=price(a,state.year),value=p*h.qty,cost=h.avg*h.qty,pnl=value-cost,pnlPct=cost?pnl/cost*100:0;return `<div class="holding"><div><button class="holding-name asset-name" data-order="${escapeHtml(a.id)}">${badge(a)} ${escapeHtml(look(a).name)}</button><div class="holding-sub">${h.qty} шт. · средняя ${fmt(h.avg)}</div><div class="holding-pnl ${pnl>=0?'up':'down'}">${pnl>=0?'+':''}${fmt(pnl)} · ${fmtChange(pnlPct)}</div></div><div class="holding-value">${fmt(value)}</div><div class="holding-actions"><button class="trade sell" data-act="sell" data-id="${escapeHtml(id)}" aria-label="Продать одну единицу ${escapeHtml(a.name)}">−1</button><button class="trade sell-all" data-act="sell" data-quantity="${h.qty}" data-id="${escapeHtml(id)}" aria-label="Продать все ${h.qty} единиц: ${escapeHtml(a.name)}">Всё</button></div></div>`}).join(''):'<div class="holding-empty">'+sprite('bag')+'Пока пусто. Купи первый актив на рынке.</div>';
- refreshRank();drawChart();$('#log').innerHTML=state.log.length?state.log.slice().reverse().map(x=>`<div class="log-entry"><time>${x.year}</time><span>${cleanLog(x.text)}</span></div>`).join(''):'<div class="holding-empty">Твои сделки появятся здесь.</div>';
-}
-function drawChart(){
- const canvas=$('#chart'),ctx=canvas.getContext('2d'),dpr=devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
- let a=assets.find(x=>x.id===state.selected)||assets[0],what=look(a);
- $('#chartTitle').textContent=what.name;$('#chartLogo').innerHTML=badge(a);
- $('#chartKind').textContent=a.ticker+' · '+(kindNames[a.kind]||'Актив');
- $('#chartPrice').textContent=available(a)?(showPrices?fmt(price(a,state.year)):'••••'):'с '+a.start;
- $('#chartDelta').textContent=available(a)?fmtChange(pct(a))+' за год':'Скоро';$('#chartDelta').className=pct(a)<0?'down':'up';
- const frame=$('#assetHtmlDisplay');frame.hidden=!what.cardHtml;if(!frame.hidden)frame.srcdoc=pageOf(what.cardHtml);
- const actions=$('#chartActions');actions.replaceChildren();
- if(state.holdings[a.id]?.qty&&available(a)){let b=document.createElement('button');b.textContent='Продать';b.className='secondary';b.onclick=()=>openOrder(a.id,'sell');actions.append(b)}
- if(controlsCompany(a)){let b=document.createElement('button');b.textContent='Настроить';b.onclick=()=>manage(a.id);actions.append(b)}
- if(!w||!h)return;
- canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- const vals=[];for(let y=a.start;y<=state.year;y++)vals.push(price(a,y));
- $('#chartStart').textContent=available(a)?a.start:''
- $('#chartEnd').textContent=available(a)?state.year:''
- if(vals.length<2){
- ctx.fillStyle='#bcb9d4';ctx.font='500 14px Onest, Arial';ctx.textAlign='center'
- ctx.fillText(vals.length?'Первый год на рынке':'В продаже с '+a.start+' года',w/2,h/2)
- updateChartReadout(state.year);canvas.title='Прогноз · '+a.name;return
- }
- const max=Math.max(...vals)*1.08,min=Math.min(...vals)*.8,span=max-min||1;
- const pad={l:showPrices?51:8,r:8,t:10,b:10},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
- ctx.font='500 11px Onest, Arial';ctx.textAlign='left';ctx.textBaseline='middle';
- for(let i=0;i<4;i++){let y=pad.t+ch*i/3;ctx.beginPath();ctx.setLineDash([3,3]);ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.strokeStyle='#35344d';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#a6a4bc';if(showPrices)ctx.fillText('$'+new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:max<5?1:0}).format(max-span*i/3),2,y,47)}
- const pts=vals.map((v,i)=>[pad.l+(i/Math.max(1,vals.length-1))*cw,pad.t+ch-(v-min)/span*ch]),end=Math.max(0,Math.min(pts.length-1,state.year-a.start));
- function path(n){ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<=n;i++){const [x,y]=pts[i],[u,v]=pts[i-1],s=(x-u)*.3;ctx.bezierCurveTo(u+s,v,x-s,y,x,y)}}
- const grad=ctx.createLinearGradient(0,pad.t,0,h);grad.addColorStop(0,'#9862ff65');grad.addColorStop(1,'#9862ff00');
- ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([]);
- path(pts.length-1);ctx.lineTo(pts[pts.length-1][0],h);ctx.lineTo(pad.l,h);ctx.fillStyle=grad;ctx.fill();
- path(pts.length-1);ctx.strokeStyle='#b599ff';ctx.lineWidth=2;ctx.stroke();
- path(end);ctx.strokeStyle='#a487ff';ctx.lineWidth=2.8;ctx.stroke();
- let pt=pts[end];ctx.beginPath();ctx.moveTo(pt[0],pt[1]);ctx.lineTo(pt[0],h);ctx.setLineDash([3,4]);ctx.strokeStyle='#a487ff86';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
- for(let [r,c] of [[8,'#a487ff30'],[5,'#fff'],[3.5,'#a487ff']]){ctx.beginPath();ctx.arc(...pt,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
- $('#chartStart').textContent=a.start;$('#chartEnd').textContent=state.year;updateChartReadout(state.year);canvas.title='Цена по годам · '+a.name
+ autoStyle();drawSavedAssets()
+ let owned=Object.entries(state.holdings).filter(([id,h])=>h.qty>0&&assets.some(a=>a.id===id));if(state.portfolioSort==='pnl')owned.sort(([idA,hA],[idB,hB])=>(price(assets.find(a=>a.id===idB),state.year)-hB.avg)*hB.qty-(price(assets.find(a=>a.id===idA),state.year)-hA.avg)*hA.qty);else if(state.portfolioSort==='name')owned.sort(([idA],[idB])=>assets.find(a=>a.id===idA).name.localeCompare(assets.find(a=>a.id===idB).name));else owned.sort(([idA,hA],[idB,hB])=>price(assets.find(a=>a.id===idB),state.year)*hB.qty-price(assets.find(a=>a.id===idA),state.year)*hA.qty);$('#portfolio').innerHTML=owned.length?owned.map(([id,h])=>{let a=assets.find(x=>x.id===id),p=price(a,state.year),value=p*h.qty,cost=h.avg*h.qty,pnl=value-cost;return `<div class="holding"><div><button class="holding-name asset-name" data-order="${escapeHtml(a.id)}">${badge(a)} ${escapeHtml(look(a).name)}</button><div class="holding-sub">${h.qty} шт. · средняя ${fmt(h.avg)}</div><div class="holding-pnl ${pnl>=0?'up':'down'}">${pnl>=0?'+':''}${fmt(pnl)}</div></div><div class="holding-value">${fmt(value)}</div><div class="holding-actions"><button class="trade sell" data-act="sell" data-id="${escapeHtml(id)}" aria-label="Продать одну единицу ${escapeHtml(a.name)}">−1</button><button class="trade sell-all" data-act="sell" data-quantity="${h.qty}" data-id="${escapeHtml(id)}" aria-label="Продать все ${h.qty} единиц: ${escapeHtml(a.name)}">Всё</button></div></div>`}).join(''):'<div class="holding-empty">'+sprite('bag')+'Пока пусто. Купи первый актив на рынке.</div>';
+ refreshRank();drawAsset();$('#log').innerHTML=state.log.length?state.log.slice().reverse().map(x=>`<div class="log-entry"><time>${x.year}</time><span>${cleanLog(x.text)}</span></div>`).join(''):'<div class="holding-empty">Твои сделки появятся здесь.</div>';
 }
 
-
-let inspectedYear=null
-function updateChartReadout(year){
- let a=assets.find(x=>x.id===state.selected)||assets[0]
- inspectedYear=year
- const label=!available(a)?'с '+a.start:showPrices?fmt(price(a,year)):year===a.start?'старт':fmtChange((price(a,year)/price(a,year-1)-1)*100)
- $('#chartReadout').textContent=year+' · '+label
-}
-function chartYearAt(e){
- const a=assets.find(x=>x.id===state.selected)||assets[0],r=e.currentTarget.getBoundingClientRect(),l=showPrices?51:8
- const ratio=Math.max(0,Math.min(1,(e.clientX-r.left-l)/Math.max(1,r.width-l-8)))
- return available(a)?Math.round(a.start+ratio*(state.year-a.start)):state.year
-}
 function message(text){let el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(message.t);message.t=setTimeout(()=>el.classList.remove('show'),1700)}
 function gameNetWorth(){return state.cash+Object.entries(state.holdings).reduce((sum,[id,h])=>{const asset=assets.find(a=>a.id===id);return asset?sum+price(asset,state.year)*(Number(h.qty)||0):sum},0)}
 function showGameCall(caller,title,text){gameCallQueue.push({caller,title,text});if($('#gameCallDialog').open)return;openNextGameCall()}
@@ -1224,15 +1204,56 @@ async function initAccount(){
 
 }
 function trade(id,act,quantity=1){let a=assets.find(x=>x.id===id);if(!a||!available(a))return;let p=price(a,state.year),qty=Math.max(1,Math.floor(Number(quantity)||1)),name=escapeHtml(a.name);if(act==='buy'){qty=Math.min(999,qty);let gross=p*qty,fee=feeFor(gross),total=roundMoney(gross+fee);if(state.cash<total){message(`Нужно ${fmt(total)} с комиссией`);return}let h=state.holdings[id]||{qty:0,avg:0};h.avg=roundMoney((h.avg*h.qty+total)/(h.qty+qty));h.qty+=qty;state.holdings[id]=h;state.cash=roundMoney(state.cash-total);state.log.push({year:state.year,text:`Куплено: <b>${qty} × ${name}</b> за ${fmt(gross)} · комиссия ${fmt(fee)}`});message(`Куплено ${qty} × ${a.name}`)}else if(act==='sell'){let h=state.holdings[id];if(!h||!h.qty)return;qty=Math.min(qty,h.qty);let gross=p*qty,fee=feeFor(gross),net=roundMoney(Math.max(0,gross-fee)),cost=h.avg*qty,pnl=roundMoney(net-cost);h.qty-=qty;state.cash=roundMoney(state.cash+net);state.realizedPnL=roundMoney((state.realizedPnL||0)+pnl);state.log.push({year:state.year,text:`Продано: <b>${qty} × ${name}</b> · получено ${fmt(net)} · результат ${pnl>=0?'+':''}${fmt(pnl)}`});if(!h.qty)delete state.holdings[id];message(`Продано ${qty} × ${a.name}`)}save();draw();checkGameMilestones()}
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));$('#saveGame').title='Сохранено в браузере · '+new Date().toLocaleTimeString('ru');return true}catch(e){$('#saveGame').title='Ошибка сохранения';return false}}
+// Изменения из другого окна относятся только к тому же игровому профилю.
+// Ник, роль, пароль и выбранный сервером год в этот обмен не входят.
+let storedCopy=null
+const playFields=['cash','holdings','log','customAssets','watchlist','rewardClaimed','realizedPnL','milestones','brands','arcade']
+function refreshFromDisk(raw){
+ if(raw===null||raw===storedCopy)return false
+ let latest
+ try{latest=validGame(JSON.parse(raw))}catch{return false}
+ storedCopy=raw
+ const changed=playFields.filter(key=>JSON.stringify(state[key])!==JSON.stringify(latest[key]))
+ if(!changed.length)return false
+ if(changed.includes('customAssets'))removeLocalCards()
+ for(const key of changed)state[key]=latest[key]
+ if(changed.includes('customAssets'))for(const a of state.customAssets)if(!assets.some(old=>old.id===a.id))assets.push(a)
+ if(changed.includes('arcade'))stopSpin()
+ if(changed.some(key=>['cash','holdings','brands','customAssets'].includes(key))){
+   if($('#order').open)$('#order').close()
+ }
+ draw()
+ return true
+}
+function receiveFromTab(){
+ try{return refreshFromDisk(localStorage.getItem(SAVE_KEY))}catch{return false}
+}
+window.addEventListener('storage',e=>{if(e.key===SAVE_KEY&&e.newValue!==null)receiveFromTab()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)receiveFromTab()})
+function save(){
+ try{
+  if(receiveFromTab()){
+   message('Игра обновлена в другой вкладке. Проверь баланс.')
+   return false
+  }
+  const raw=JSON.stringify(state)
+  if(raw!==storedCopy){localStorage.setItem(SAVE_KEY,raw);storedCopy=raw}
+  $('#saveGame').title='Сохранено в браузере · '+new Date().toLocaleTimeString('ru')
+  return true
+ }catch{
+  $('#saveGame').title='Не удалось сохранить игру. Скачай файл в профиле.'
+  return false
+ }
+}
+
 function load(){try{
-  let saved=localStorage.getItem(SAVE_KEY);
+  let saved=localStorage.getItem(SAVE_KEY);storedCopy=saved;
   if(saved){Object.assign(state,validGame(JSON.parse(saved)))}
   else if(SAVE_KEY===guestKey){
    let gameRaw=localStorage.getItem(GAME_SAVE_KEY),btcRaw=localStorage.getItem(BTC_SAVE_KEY),legacyRaw=localStorage.getItem(LEGACY_SAVE_KEY),raw=gameRaw||btcRaw||legacyRaw;
    if(raw){let old=JSON.parse(raw),scale=raw===btcRaw?OLD_BTC_SCALE:1;state.year=Number(old.year)||MIN_YEAR;state.cash=roundMoney((Number(old.cash)||0)*scale);state.holdings=Object.fromEntries(Object.entries(old.holdings||{}).map(([id,h])=>[id,{qty:Number(h.qty)||0,avg:roundMoney((Number(h.avg)||0)*scale)}]));state.selected=old.selected||'www';state.sort=old.sort||'year';state.portfolioSort='value';state.customAssets=(Array.isArray(old.customAssets)?old.customAssets:[]).map(a=>({...a,ownerCreated:true,base:roundMoney((Number(a.base)||0)*scale)}));state.watchlist=Array.isArray(old.watchlist)?old.watchlist:[];state.rewardClaimed=!!old.rewardClaimed;state.realizedPnL=roundMoney((Number(old.realizedPnL)||0)*scale);state.log=[{year:state.year,text:raw===btcRaw?'Старый баланс BTC перенесён в игровые доллары.':raw===gameRaw?'Баланс сохранён в долларах.':'Загружено старое сохранение в долларах.'}];Object.assign(state,validGame(state));save()}
   }
-state.year=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(state.year)||MIN_YEAR));state.cash=roundMoney(Number(state.cash)||0);state.holdings=state.holdings&&typeof state.holdings==='object'?state.holdings:{};state.log=Array.isArray(state.log)?state.log:[];state.customAssets=Array.isArray(state.customAssets)?state.customAssets:[];state.filter='all';state.search='';state.sort=['popular','year','price','change','name'].includes(state.sort)?state.sort:'popular';if(state.sort==='year'&&!state.sortChosen)state.sort='popular';state.portfolioSort=['value','pnl','name'].includes(state.portfolioSort)?state.portfolioSort:'value';state.marketLimit=Number.isFinite(state.marketLimit)?Math.max(12,state.marketLimit):12;state.watchlist=Array.isArray(state.watchlist)?state.watchlist:[];state.realizedPnL=Number.isFinite(state.realizedPnL)?roundMoney(state.realizedPnL):0;state.milestones=state.milestones&&typeof state.milestones==='object'?{btc:!!state.milestones.btc,millionaire:!!state.milestones.millionaire,beatElon:!!state.milestones.beatElon}:{btc:false,millionaire:false,beatElon:false};
+state.year=Math.max(MIN_YEAR,Math.min(MAX_YEAR,Number(state.year)||MIN_YEAR));state.cash=roundMoney(Number(state.cash)||0);state.holdings=state.holdings&&typeof state.holdings==='object'?state.holdings:{};state.log=Array.isArray(state.log)?state.log:[];state.customAssets=Array.isArray(state.customAssets)?state.customAssets:[];state.filter='all';state.search='';state.sort=['popular','year','price','name'].includes(state.sort)?state.sort:'popular';if(state.sort==='year'&&!state.sortChosen)state.sort='popular';state.portfolioSort=['value','pnl','name'].includes(state.portfolioSort)?state.portfolioSort:'value';state.marketLimit=Number.isFinite(state.marketLimit)?Math.max(12,state.marketLimit):12;state.watchlist=Array.isArray(state.watchlist)?state.watchlist:[];state.realizedPnL=Number.isFinite(state.realizedPnL)?roundMoney(state.realizedPnL):0;state.milestones=state.milestones&&typeof state.milestones==='object'?{btc:!!state.milestones.btc,millionaire:!!state.milestones.millionaire,beatElon:!!state.milestones.beatElon}:{btc:false,millionaire:false,beatElon:false};
  $('#sortMarket').value=state.sort;$('#portfolioSort').value=state.portfolioSort;state.customAssets.forEach(a=>{a.ownerCreated=true;if(!assets.some(old=>old.id===a.id))assets.push(a)});
 }catch(e){}}
 $('#yearSlider').oninput=e=>digits(e.target.value);
@@ -1249,29 +1270,20 @@ $('#authorAssetHtml').addEventListener('input',()=>{$('#authorAssetPreview').src
 $('#addAuthorAsset').addEventListener('click',saveAuthorAsset);
 $('#assets').addEventListener('click',e=>{let star=e.target.closest('button[data-watch]');if(star){let id=star.dataset.watch;state.watchlist=state.watchlist||[];state.watchlist=state.watchlist.includes(id)?state.watchlist.filter(x=>x!==id):[...state.watchlist,id];save();draw();message(state.watchlist.includes(id)?'Добавлено в избранное':'Убрано из избранного');return}if(e.target.closest('#showMoreAssets')){state.marketLimit+=12;draw();return}
  const card=e.target.closest('.asset');if(!card)return;
- const id=card.dataset.id;if(e.target.closest('[data-peek]')){state.selected=id;drawChart();showForecast(id);return}
+ const id=card.dataset.id;if(e.target.closest('[data-peek]')){flipPrice(id);return}
  if(e.target.closest('.buy')||e.target.closest('.asset-name')||innerWidth<=920)openOrder(id);else{state.selected=id;draw()}
 });
 $('#tickerTrack').onclick=e=>{const btn=e.target.closest('[data-open]');if(btn)openOrder(btn.dataset.open)};
 $('#portfolio').addEventListener('click',e=>{let b=e.target.closest('[data-order]');if(b)return openOrder(b.dataset.order,'sell');let btn=e.target.closest('button[data-act]');if(btn)trade(btn.dataset.id,btn.dataset.act,btn.dataset.quantity||1)});
 $('#portfolioSort').addEventListener('change',e=>{state.portfolioSort=e.target.value;save();draw()});
 $('#searchAssets').addEventListener('input',e=>{state.search=e.target.value.trim().toLowerCase();draw()});
-$('#chart').addEventListener('mousemove',e=>updateChartReadout(chartYearAt(e)));
-$('#chart').addEventListener('mouseleave',()=>updateChartReadout(state.year));
-$('#chart').addEventListener('click',()=>showForecast(state.selected))
-$('#chart').addEventListener('keydown',e=>{
- if(e.key==='Enter'||e.key===' '){e.preventDefault();return showForecast(state.selected)}
- if(!['ArrowLeft','ArrowRight'].includes(e.key))return
- e.preventDefault()
- const a=assets.find(x=>x.id===state.selected)||assets[0]
- if(available(a))updateChartReadout(Math.min(state.year,Math.max(a.start,(inspectedYear??state.year)+(e.key==='ArrowRight'?1:-1))))
-})
+
 $('#sortMarket').addEventListener('change',e=>{state.sort=e.target.value;state.sortChosen=true;save();draw()});
 $('#claimReward').addEventListener('click',()=>{let worth=state.cash+Object.entries(state.holdings).reduce((sum,[id,h])=>sum+price(assets.find(a=>a.id===id),state.year)*h.qty,0);if(worth<MISSION_TARGET||state.rewardClaimed)return;state.cash=roundMoney(state.cash+MISSION_REWARD);state.rewardClaimed=true;state.log.push({year:state.year,text:`Получена награда инвестора: <b>+${fmt(MISSION_REWARD)}</b>`});save();draw();checkGameMilestones();message('Награда за задание получена!')});
 $('#reset').onclick=()=>$('#resetDialog').showModal();
 $('#cancelReset').onclick=()=>$('#resetDialog').close();
 $('#closeGameCall').onclick=()=>$('#gameCallDialog').close();$('#gameCallDialog').addEventListener('close',()=>setTimeout(openNextGameCall,80));
-$('#confirmReset').onclick=()=>{localStorage.removeItem(SAVE_KEY);if(SAVE_KEY===guestKey){localStorage.removeItem(GAME_SAVE_KEY);localStorage.removeItem(BTC_SAVE_KEY);localStorage.removeItem(LEGACY_SAVE_KEY);}state.arcade=freshArcade();stopSpin();state.cash=START_CASH;state.holdings={};state.brands={};state.log=[];state.selected='www';state.filter='all';state.sort='popular';state.portfolioSort='value';state.search='';state.marketLimit=12;state.rewardClaimed=false;state.realizedPnL=0;state.milestones={btc:false,millionaire:false,beatElon:false};state.customAssets=[];state.watchlist=[];$('#searchAssets').value='';$('#sortMarket').value='popular';$('#portfolioSort').value='value';for(let i=assets.length-1;i>=0;i--)if((assets[i].ownerCreated&&!assets[i].sharedAuthor)||assets[i].id.startsWith('custom-'))assets.splice(i,1);$('#resetDialog').close();save();draw();message('Игра началась заново')};
+$('#confirmReset').onclick=()=>{localStorage.removeItem(SAVE_KEY);if(SAVE_KEY===guestKey){localStorage.removeItem(GAME_SAVE_KEY);localStorage.removeItem(BTC_SAVE_KEY);localStorage.removeItem(LEGACY_SAVE_KEY);}storedCopy=null;state.arcade=freshArcade();state.cash=START_CASH;clearPrices();stopSpin();state.holdings={};state.brands={};state.log=[];state.selected='www';state.filter='all';state.sort='popular';state.portfolioSort='value';state.search='';state.marketLimit=12;state.rewardClaimed=false;state.realizedPnL=0;state.milestones={btc:false,millionaire:false,beatElon:false};state.customAssets=[];state.watchlist=[];$('#searchAssets').value='';$('#sortMarket').value='popular';$('#portfolioSort').value='value';for(let i=assets.length-1;i>=0;i--)if((assets[i].ownerCreated&&!assets[i].sharedAuthor)||assets[i].id.startsWith('custom-'))assets.splice(i,1);document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('selected',b.dataset.filter==='all'));$('#resetDialog').close();save();draw();message('Игра началась заново')};
 const RARE_YEARS=[2009,2010,2015,2020,2026], AUTO_YEAR_MS=300000, RARE_YEAR_MS=3600000;
 let yearClock=null;
 function randomYearDelay(){return AUTO_YEAR_MS}
@@ -1520,82 +1532,83 @@ for(let i=-8;i<=8;i++){
 }
 $('.medalWrap').onclick=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)medal.animate([{transform:'rotateY(-27deg)'},{transform:'rotateY(333deg)'}],850)};
 
-// Прогнозы существуют только пока открыто окно просмотра.
-let showPrices=false,peekId=null,peekBase=null
+// Каждая строка открывает только текущую цену. Выбор сбрасывается при смене года.
+let showPrices=false
+const individualPrices=new Set()
+let visibilityYear=null
+function clearPrices(){
+ showPrices=false;individualPrices.clear();visibilityYear=state.year;visibilityButton()
+}
+function canSeePrice(id){return showPrices!==individualPrices.has(id)}
 function priceControl(a){
- const id=escapeHtml(a.id),name=escapeHtml(look(a).name)
- const v=showPrices&&available(a)?fmt(price(a,state.year)):available(a)?'••••':'с '+a.start
- return '<button class="peek" data-peek="'+id+'" aria-label="Узнать цену в будущем · '+name+'" title="Узнать цену в будущем">'+glyph('eye')+'<span>'+v+'</span></button>'
+ if(!available(a))return '<span class="notTrading">Нет торгов</span>'
+ const id=escapeHtml(a.id),name=escapeHtml(look(a).name),visible=canSeePrice(a.id)
+ const action=visible?'Скрыть цену':'Показать текущую цену'
+ const v=visible?fmt(price(a,state.year)):'••••'
+ return '<button class="peek" data-peek="'+id+'" aria-pressed="'+visible+'" aria-label="'+action+' · '+name+(visible?' · '+v:'')+'" title="'+action+'">'+glyph(visible?'blind':'eye')+'<span>'+v+'</span></button>'
+}
+function flipPrice(id){
+ if(!assets.some(a=>a.id===id&&available(a)))return
+ if(individualPrices.has(id))individualPrices.delete(id);else individualPrices.add(id)
+ if($('#assets .asset.active'))$('#assets .asset.active').classList.remove('active')
+ const row=Array.from(document.querySelectorAll('#assets .asset')).find(r=>r.dataset.id===id)
+ state.selected=id
+ if(row){
+  row.classList.add('active')
+  const a=assets.find(a=>a.id===id)
+  const button=row.querySelector('.peek')
+  const focused=button===document.activeElement
+  button.outerHTML=priceControl(a)
+  if(focused)row.querySelector('.peek').focus({preventScroll:true})
+ }
+ drawAsset()
 }
 function visibilityButton(){
  const b=$('#togglePrices')
  b.setAttribute('aria-pressed',String(showPrices))
- b.title=showPrices?'Скрыть текущие цены':'Показать текущие цены'
+ b.title=showPrices?'Скрыть все цены':'Показать все текущие цены'
  b.setAttribute('aria-label',b.title)
  b.innerHTML=glyph(showPrices?'eye':'blind')+'Цена'
 }
-$('#togglePrices').onclick=()=>{showPrices=!showPrices;visibilityButton();draw()}
-function yearAfter(y){do{y=y===MAX_YEAR?MIN_YEAR:y+1}while(RARE_YEARS.includes(y));return y}
-function scheduledYear(){
- if(activePick||!yearClock)return null
- if(yearClock.nextRareAt<=yearClock.nextAutoAt)return RARE_YEARS[yearClock.rareIndex%RARE_YEARS.length]
- return yearAfter(state.year)
+$('#togglePrices').onclick=()=>{showPrices=!showPrices;individualPrices.clear();visibilityButton();draw()}
+function drawAsset(){
+ let a=assets.find(x=>x.id===state.selected)
+ if(!a||!available(a)&&!authorAllowed)a=assets.find(available)
+ if(!a){$('#chartPanel').hidden=true;return}
+ $('#chartPanel').hidden=false
+ const what=look(a)
+ $('#chartTitle').textContent=what.name
+ $('#chartLogo').innerHTML=badge(a)
+ $('#chartKind').textContent=a.ticker+' · '+(kindNames[a.kind]||'Актив')
+ $('#assetCopy').textContent=what.blurb||''
+ $('#assetCopy').hidden=!what.blurb
+ $('#assetQty').textContent=(state.holdings[a.id]?.qty||0).toLocaleString('ru')+' шт.'
+ $('#assetCurrent').innerHTML=priceControl(a)
+ $('#assetCurrent').onclick=()=>flipPrice(a.id)
+ $('#assetYear').textContent=state.year
+ const frame=$('#assetHtmlDisplay')
+ frame.hidden=!what.cardHtml
+ if(what.cardHtml){const src=pageOf(what.cardHtml);if(frame.srcdoc!==src)frame.srcdoc=src}
+ else if(frame.hasAttribute('srcdoc'))frame.removeAttribute('srcdoc')
+ const actions=$('#chartActions');actions.replaceChildren()
+ function action(text,fn,secondary=false){const btn=document.createElement('button');btn.textContent=text;btn.onclick=fn;if(secondary)btn.className='secondary';actions.append(btn)}
+ if(available(a))action('Купить',()=>openOrder(a.id))
+ if(state.holdings[a.id]?.qty&&available(a))action('Продать',()=>openOrder(a.id,'sell'),true)
+ if(controlsCompany(a))action('Настроить',()=>manage(a.id),true)
 }
-function showForecast(id){
- const a=assets.find(x=>x.id===id)
- if(!a)return
- peekId=id;peekBase=state.year
- const yearSelect=$('#futureYear');yearSelect.replaceChildren()
- const next=scheduledYear()
- for(let n=MAX_YEAR;n>=MIN_YEAR;n--){
-  yearSelect.add(new Option(String(n)+(n===state.year?' · сейчас':n===next?' · следующий':''),String(n)))
- }
- const target=state.year<MAX_YEAR?Math.min(MAX_YEAR,Math.max(a.start,state.year+1)):next??MAX_YEAR-1
- yearSelect.value=target
- $('#futureLogo').innerHTML=badge(a)
- $('#futureTitle').textContent=look(a).name
- $('#futureTag').textContent='Игровая цена · '+a.ticker
- const controls=$('#futureShortcuts');controls.replaceChildren()
- const cases=[]
- if(next!==null)cases.push([next,'По таймеру'])
- if(state.year+1<=MAX_YEAR)cases.push([state.year+1,'+1 год'])
- if(state.year+5<=MAX_YEAR)cases.push([state.year+5,'+5 лет'])
- cases.push([MAX_YEAR,'2026'])
- const used=new Set()
- for(const [yr,text] of cases){
-  if(used.has(yr)||yr===state.year)continue
-  used.add(yr);const b=document.createElement('button');b.dataset.targetYear=yr;b.textContent=text
-  b.onclick=()=>{yearSelect.value=yr;forecastReadout()};controls.append(b)
- }
- $('#futureNote').textContent=state.year===MAX_YEAR?'2026 — последний год игры. Можно сравнить цены с прошлыми годами или со следующим годом по таймеру.':'Можно сравнить цену с любым годом до 2026-го. Выбранный год не меняет время на бирже.'
- if($('#order').open){$('#openDeal').hidden=true}else $('#openDeal').hidden=false
- forecastReadout()
- $('#future').showModal()
+function drawSavedAssets(){
+ const watched=assets.filter(a=>available(a)&&state.watchlist.includes(a.id))
+ $('#tickerYear').textContent=watched.length
+ $('#tickerTrack').innerHTML=watched.length?watched.slice(0,6).map(a=>
+ '<button class="ticker-item" data-open="'+escapeHtml(a.id)+'">'+badge(a)+'<b>'+escapeHtml(look(a).name)+'</b><em>'+escapeHtml(a.ticker)+'</em></button>'
+ ).join(''):'<p class="savedHelp">Нажми на звезду рядом с активом, чтобы добавить его сюда.</p>'
 }
-function forecastReadout(){
- const a=assets.find(x=>x.id===peekId)
- if(!a||peekBase!==state.year){$('#future').close();return}
- const y=Number($('#futureYear').value),v=price(a,y),p=price(a,state.year)
- $('#todayLabel').textContent=state.year+' · сейчас'
- $('#todayPrice').textContent=p?fmt(p):'Ещё нет'
- $('#thenLabel').textContent=y+(y>state.year?' · будущее':y===state.year?' · сейчас':' · в игре')
- $('#thenPrice').textContent=v?fmt(v):'Ещё нет'
- const change=$('#forecastChange')
- change.className=p&&v?(p>v?'down':'up'):''
- change.textContent=p&&v?fmtChange((v/p-1)*100)+' за этот период, без комиссии':'В продаже с '+a.start+' года'
- $('#futureShortcuts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.targetYear)===y))
-}
-$('#futureYear').onchange=forecastReadout
-$('#future').onclose=()=>{peekId=null;$('#thenPrice').textContent=$('#todayPrice').textContent=$('#forecastChange').textContent=''}
-$('#hideFuture').onclick=()=>$('#future').close()
-$('#openDeal').onclick=()=>{const id=peekId;$('#future').close();openOrder(id)}
-$('#peekChart').onclick=()=>showForecast(state.selected)
-$('#orderPeek').onclick=()=>showForecast(orderId)
+
 
 // Урок без настоящих сделок
 const lessons=[
  ['Собери портфель','На старте у тебя $10 000. На рынке выбери слово, компанию или монету. Нажми «Купить», укажи количество и проверь сумму.','bag'],
- ['Загляни в будущее','Нажми на глаз рядом с активом, чтобы увидеть цену сейчас и в другом году. Год меняется каждые 5 минут, редкий выпадает раз в час.','gem'],
+ ['Узнай текущую цену','Нажми на глаз рядом с активом, чтобы увидеть его цену. Год меняется каждые 5 минут, редкий выпадает раз в час. После смены года цены снова скрыты.','gem'],
  ['Продай дороже','Открой «Портфель» и выбери актив. Покупка и продажа стоят по 1% от суммы, минимум $1. Если год раньше появления актива, дождись его возвращения.','gold']
 ]
 let lesson=0
@@ -1626,7 +1639,6 @@ $('#nextLesson').onclick=()=>{
  $('#marketPanel').scrollIntoView({block:'start'})
 }
 
-// Изолированная мини-игра: бесплатные фишки не входят в баланс и рейтинг.
 const wheelOrder=[0,5,8,1,10,3,12,7,2,11,4,9,6]
 const arc=360/wheelOrder.length
 const chipColor=n=>n===0?'zero':n%2?'red':'black'
@@ -1644,27 +1656,33 @@ function spinNumber(){
  do{crypto.getRandomValues(a)}while(a[0]>=limit)
  return a[0]%13
 }
+
+// Ставка и итог сразу записываются вместе. Повторный вход не повторяет выплату.
+const wagers=[10,25,50,100]
 function drawCasino(){
  if(rolling)return
  const g=state.arcade
- $('#chips').textContent=g.chips.toLocaleString('ru')
- if(g.chips<stake)stake=10
+ $('#casinoCash').textContent=fmt(state.cash)
+ if(state.cash<stake)stake=wagers[0]
+ const insufficient=state.cash<wagers[0]
  for(const b of document.querySelectorAll('[data-bet]')){
-   b.disabled=+b.dataset.bet>g.chips
-   b.setAttribute('aria-pressed',+b.dataset.bet===stake)
+   b.disabled=+b.dataset.bet>state.cash
+   b.setAttribute('aria-pressed',!b.disabled&&+b.dataset.bet===stake)
  }
- for(const b of document.querySelectorAll('[data-color]')){b.disabled=g.chips<10;b.setAttribute('aria-pressed',b.dataset.color===betColor)}
+ for(const b of document.querySelectorAll('[data-color]')){b.disabled=insufficient;b.setAttribute('aria-pressed',b.dataset.color===betColor)}
  $('#odds').textContent='Шанс '+(betColor==='zero'?1:6)+' из 13'
- $('#payout').textContent='Выплата '+stake*(betColor==='zero'?12:2)
- $('#spin').textContent=g.chips<10?'Начать заново · 1 000 фишек':'Крутить рулетку'
- $('#spin').disabled=false
+ $('#payout').textContent=insufficient?'Минимум $10':'Выплата $'+stake*(betColor==='zero'?12:2)
+ $('#spin').textContent=insufficient?'Недостаточно денег':'Крутить за $'+stake
+ $('#spin').disabled=insufficient
  $('#recent').replaceChildren()
  for(const n of g.results){
   const el=document.createElement('i');el.textContent=n;el.className=chipColor(n);$('#recent').append(el)
  }
  if(!g.results.length)$('#recent').textContent='Здесь появятся последние числа'
  $('#landed').textContent=g.results[0]??'?'
- $('#spinResult').textContent=g.chips<10?'Фишки закончились. Можно бесплатно начать заново.':g.last||'Выбери цвет и поставь фишки.'
+ $('#spinResult').textContent=g.last||'Выбери цвет и сумму ставки.'
+ $('#spinResult').className=g.last.includes('+$')?'up':g.last.includes('−$')?'down':''
+ $('#casinoLow').hidden=!insufficient
 }
 function stopSpin(){
  clearTimeout(spinHandle);rolling=false
@@ -1672,23 +1690,35 @@ function stopSpin(){
  drawCasino()
 }
 function spin(){
- if(rolling)return
- const g=state.arcade
- if(g.chips<10){state.arcade=freshArcade();stopSpin();save();return}
- if(stake>g.chips)return
- const n=spinNumber(),color=chipColor(n),win=color===betColor
- const delta=win?(betColor==='zero'?11:1)*stake:-stake
- g.chips+=delta;g.results=[n,...g.results].slice(0,8)
- g.last=colorName[color]+' · '+n+'  /  '+(delta>0?'+':'−')+Math.abs(delta)+' фишек'
- rolling=true;save()
+ if(rolling||receiveFromTab())return
+ if(!wagers.includes(stake)||stake>state.cash||!Object.hasOwn(colorName,betColor)){drawCasino();return}
+ const n=spinNumber(),color=chipColor(n)
+ const payout=color===betColor?stake*(betColor==='zero'?12:2):0
+ const delta=payout-stake
+ const result=colorName[color]+' · '+n+'  /  '+(delta>0?'+':'−')+'$'+Math.abs(delta)
+ const cashBefore=state.cash,previous=state.arcade,beforeLog=state.log
+ const round={year:state.year,text:'Рулетка · '+colorName[betColor]+' $'+stake+' · выпало '+n+' · итог <b>'+(delta>0?'+':'−')+'$'+Math.abs(delta)+'</b>'}
+ state.cash=roundMoney(state.cash+delta)
+ state.arcade={results:[n,...previous.results].slice(0,8),last:result}
+ state.log=[...state.log,round]
+ if(!save()){
+  if(state.log.at(-1)===round){
+   state.cash=cashBefore;state.arcade=previous;state.log=beforeLog
+   message('Не удалось сохранить. Ставка отменена.')
+  }
+  draw()
+  return
+ }
+ rolling=true
  $('#spin').disabled=true;$('#spin').textContent='Вращение…'
  document.querySelectorAll('[data-bet],[data-color]').forEach(b=>b.disabled=true)
- $('#landed').textContent='…';$('#spinResult').textContent='Ставка '+stake+' · '+colorName[betColor]
+ $('#landed').textContent='…';$('#spinResult').className=''
+ $('#spinResult').textContent='Ставка $'+stake+' · '+colorName[betColor]
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const target=-wheelOrder.indexOf(n)*arc
  wheelAngle+=1440+((target-wheelAngle)%360+360)%360
  const w=$('#wheel');w.getBoundingClientRect();w.style.transition=reduced?'none':'transform 2.45s cubic-bezier(.15,.64,.14,1)';w.style.transform='rotate('+wheelAngle+'deg)'
- spinHandle=setTimeout(stopSpin,reduced?0:2500)
+ spinHandle=setTimeout(()=>{stopSpin();draw();checkGameMilestones()},reduced?0:2500)
 }
 document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{betColor=b.dataset.color;drawCasino()})
 document.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>{stake=Number(b.dataset.bet);drawCasino()})
@@ -1741,9 +1771,6 @@ $('#applyGame').onclick=()=>{
 $('#transfer').addEventListener('close',()=>{incoming=null;$('#saveFile').value=''})
 
 
-$('#chartPrice').onclick=()=>showForecast(state.selected)
-$('#oldLink').hidden=location.hostname!==new URL(oldUrl).hostname
-$('#oldMove').onclick=beginTransfer
 // Изменяется только изображение на обложке. Состав рынка от настройки не зависит.
 const coverPreference='slovobirzha-cover-hide-btc-v1'
 function setCoverVisibility(hidden){
@@ -1777,11 +1804,13 @@ function placeStarter(){
 smallLayout.addEventListener('change',placeStarter);placeStarter()
 
 
-window.addEventListener('resize',drawChart);load();startYearClock();changeTab(location.hash.slice(1));resetAuthorEditor();draw();
+$('#oldLink').hidden=location.hostname!==new URL(oldUrl).hostname
+$('#oldMove').onclick=beginTransfer
+load();stopSpin();startYearClock();changeTab(location.hash.slice(1));resetAuthorEditor();draw();
 
 if(window.supabase)connectServices();
 if(!authClient){initAccount();notice='Нет связи';paintBoard()}
-document.fonts?.ready.then(drawChart);
+
 </script>
 <!-- Third party notices
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
